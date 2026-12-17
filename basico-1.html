@@ -90,7 +90,21 @@
   border-block: .22rem solid transparent;
   border-left: .35rem solid white;
 }
-    .categorias { margin-block: 0 1.25rem; }
+    .menu-categorias { margin-block: 0 1.25rem; }
+    .menu-categorias summary {
+      width: fit-content;
+      min-height: 2.75rem;
+      padding: .55rem .8rem;
+      border: 1px solid #62849a;
+      border-radius: .65rem;
+      background: #132b41;
+      color: #f7faff;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .menu-categorias summary:hover { background: #23445b; }
+    .menu-categorias summary::marker { color: #a5ebd2; }
+    .categorias { margin-top: .5rem; }
     .categorias ul {
       display: flex;
       flex-wrap: wrap;
@@ -120,14 +134,15 @@
       border-color: #a5ebd2;
       color: #101e32;
     }
-    .lesson { scroll-margin-top: 1rem; }
+    .lesson { scroll-margin-top: 5rem; }
     .lesson:target {
       outline: 2px solid #a5ebd2;
       outline-offset: 2px;
     }
     @media (prefers-reduced-motion: no-preference) {
       html { scroll-behavior: smooth; }
-      .categorias { animation: subir .45s ease-out both; }
+      .menu-categorias[open] .categorias { animation: subir .25s ease-out both; }
+      .aulas-categoria > .lesson:target { animation: subir .9s ease-out both; }
       .categorias a { transition: background-color .18s, color .18s, border-color .18s; }
     }
   </style>
@@ -142,14 +157,17 @@
 </header>
   <main class="catalogo">
     <h1>Básico 1</h1>
-    <nav class="categorias" aria-label="Categorias do Básico 1">
-      <ul>
-        <li><a href="#cumprimento">Cumprimento</a></li>
-        <li><a href="#alfabeto">Alfabeto</a></li>
-        <li><a href="#numeros">Números</a></li>
-        <li><a href="#pronomes-pessoais">Pronomes Pessoais</a></li>
-      </ul>
-    </nav>
+    <details class="menu-categorias">
+      <summary>Categorias</summary>
+      <nav class="categorias" aria-label="Categorias do Básico 1">
+        <ul>
+          <li><a href="#cumprimento">Cumprimento</a></li>
+          <li><a href="#alfabeto">Alfabeto</a></li>
+          <li><a href="#numeros">Números</a></li>
+          <li><a href="#pronomes-pessoais">Pronomes Pessoais</a></li>
+        </ul>
+      </nav>
+    </details>
     <div class="aulas-categoria">
 <article class="lesson" id="cumprimento" tabindex="-1" aria-labelledby="lesson-1-title">
   <header class="lesson-heading">
@@ -226,7 +244,8 @@
 </div>
   </main>
   <script>
-    const categories = document.querySelectorAll('.categorias a');
+    const categoryMenu = document.querySelector('.menu-categorias');
+    const categories = categoryMenu.querySelectorAll('.categorias a');
     const lessons = document.querySelectorAll('.aulas-categoria > .lesson');
 
     function updateCategory() {
@@ -248,6 +267,11 @@
         }
       }
     }
+
+    categoryMenu.addEventListener('click', (event) => {
+      if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      if (event.target.closest('.categorias a')) categoryMenu.open = false;
+    });
 
     window.addEventListener('hashchange', updateCategory);
     updateCategory();
