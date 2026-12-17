@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>GUSKLIBRAS · Básico 1</title>
-  <link rel="stylesheet" href="./design-system.css">
+  <link rel="stylesheet" href="./design-system.css?v=banner-1">
   <style>
     .catalogo h1 { color: #f7faff; font-size: clamp(1.5rem, 3vw, 2rem); }
     .aulas-categoria > .lesson:not(:target) { display: none; }
@@ -14,69 +14,6 @@
       color-scheme: dark;
       background: radial-gradient(ellipse at 85% 0, #162e3f, transparent 42rem), #0a1321;
     }
-    .banner {
-      position: relative;
-      isolation: isolate;
-      overflow: hidden;
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) auto;
-      align-items: center;
-      gap: 1rem;
-      width: min(calc(100% - 2rem), 72rem);
-      margin: clamp(1rem, 4vw, 3rem) auto 0;
-      padding: clamp(1.15rem, 4vw, 3.25rem);
-      border: 1px solid #28405b;
-      border-radius: 1.25rem;
-      background: radial-gradient(ellipse at top right, #24514f, transparent 60%), #101e32;
-      color: #f7faff;
-    }
-    .banner::before {
-      content: "";
-      position: absolute;
-      z-index: -1;
-      inset: -55%;
-      background:
-        radial-gradient(ellipse at 65% 45%, #a5ebd254, transparent 28%),
-        radial-gradient(ellipse at 45% 51%, #498ccd50, transparent 32%);
-      pointer-events: none;
-    }
-    @keyframes luz-banner {
-      from { transform: translate3d(-18%, -6%, 0) rotate(-12deg); }
-      to { transform: translate3d(16%, 8%, 0) rotate(11deg); }
-    }
-    .banner h1 {
-      margin: 0;
-      font-size: clamp(1.3rem, 5vw, 3.6rem);
-      font-weight: 850;
-      line-height: 1.05;
-      letter-spacing: -.055em;
-    }
-    .banner h1 span { color: #a5ebd2; }
-    .banner p { margin: .38rem 0 0; color: #c8d7e8; font-size: .9rem; }
-    .youtube {
-      display: grid;
-      place-items: center;
-      width: 44px;
-      height: 44px;
-      border: 1px solid #62849a;
-      border-radius: .75rem;
-      background: #132b41;
-    }
-    .youtube:hover { background: #23445b; }
-    .youtube-icon {
-      display: grid;
-      place-items: center;
-      width: 1.35rem;
-      height: .95rem;
-      border-radius: .25rem;
-      background: #cf0021;
-    }
-    .youtube-icon::after {
-      content: "";
-      margin-left: 2px;
-      border-block: .22rem solid transparent;
-      border-left: .35rem solid white;
-    }
     .catalogo {
       width: min(calc(100% - 2rem), 72rem);
       padding: clamp(1.3rem, 3.5vw, 2.5rem) 0;
@@ -84,10 +21,6 @@
     .catalogo h1 {
       font-family: system-ui, sans-serif;
       letter-spacing: -.045em;
-    }
-    @keyframes subir {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
     }
     .menu-categorias { margin-block: 0 1.25rem; }
     .menu-categorias summary {
@@ -140,9 +73,6 @@
     }
     @media (prefers-reduced-motion: no-preference) {
       html { scroll-behavior: smooth; }
-      .banner::before { animation: luz-banner 12s ease-in-out infinite alternate; }
-      .banner h1 { animation: subir .85s ease-out both; }
-      .banner p { animation: subir .7s .2s ease-out both; }
       .menu-categorias[open] .categorias { animation: subir .9s ease-out both; }
       .aulas-categoria > .lesson:target { animation: subir .9s ease-out both; }
       .categorias a { transition: background-color .18s, color .18s, border-color .18s; }
