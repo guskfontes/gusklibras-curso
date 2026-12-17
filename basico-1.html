@@ -78,18 +78,6 @@
       .aulas-categoria > .lesson:target { animation: subir .9s ease-out both; }
       .categorias a { transition: background-color .18s, color .18s, border-color .18s; }
     }
-    .youtube-direto .lesson {
-      grid-template-columns: minmax(0, 1fr);
-      grid-template-areas: "heading" "link";
-    }
-    .youtube-direto .lesson .video-link {
-      justify-self: stretch;
-      justify-content: center;
-      background: #a5ebd2;
-      border-color: #a5ebd2;
-      color: #101e32;
-    }
-    .youtube-direto .lesson .video-link:hover { background: #c1f4e1; }
   </style>
 
 
@@ -241,8 +229,6 @@
 
     function updateCategory() {
       const selectedHash = window.location.hash;
-      const directYouTube = embedded && mobileLayout.matches;
-      document.documentElement.classList.toggle('youtube-direto', directYouTube);
       for (const category of categories) {
         if (category.hash === selectedHash) {
           category.setAttribute('aria-current', 'location');
@@ -253,9 +239,19 @@
 
       for (const lesson of lessons) {
         const player = lesson.querySelector('.player');
-        if (!directYouTube && categoryMenu.open && selectedHash === '#' + lesson.id) {
+        if (categoryMenu.open && selectedHash === '#' + lesson.id) {
           const template = lesson.querySelector('template');
-          if (!player) template.after(template.content.cloneNode(true));
+          if (!player) {
+            const content = template.content.cloneNode(true);
+            if (embedded && mobileLayout.matches) {
+              const iframe = content.querySelector('iframe');
+              const embedUrl = new URL(iframe.src);
+              embedUrl.hostname = 'www.youtube-nocookie.com';
+              iframe.src = embedUrl.href;
+              iframe.loading = 'eager';
+            }
+            template.after(content);
+          }
         } else {
           player?.remove();
         }
@@ -264,7 +260,6 @@
 
     categoryMenu.open = [...categories].some(category => category.hash === window.location.hash);
     categoryMenu.addEventListener('toggle', updateCategory);
-    mobileLayout.addEventListener('change', updateCategory);
     window.addEventListener('hashchange', updateCategory);
     updateCategory();
   </script>
