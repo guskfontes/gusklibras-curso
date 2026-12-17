@@ -78,6 +78,18 @@
       .aulas-categoria > .lesson:target { animation: subir .9s ease-out both; }
       .categorias a { transition: background-color .18s, color .18s, border-color .18s; }
     }
+    .youtube-direto .lesson {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas: "heading" "link";
+    }
+    .youtube-direto .lesson .video-link {
+      justify-self: stretch;
+      justify-content: center;
+      background: #a5ebd2;
+      border-color: #a5ebd2;
+      color: #101e32;
+    }
+    .youtube-direto .lesson .video-link:hover { background: #c1f4e1; }
   </style>
 
 
@@ -224,8 +236,13 @@
     const categories = categoryMenu.querySelectorAll('.categorias a');
     const lessons = document.querySelectorAll('.aulas-categoria > .lesson');
 
+    const mobileLayout = window.matchMedia('(max-width: 36rem)');
+    const embedded = window.self !== window.top;
+
     function updateCategory() {
       const selectedHash = window.location.hash;
+      const directYouTube = embedded && mobileLayout.matches;
+      document.documentElement.classList.toggle('youtube-direto', directYouTube);
       for (const category of categories) {
         if (category.hash === selectedHash) {
           category.setAttribute('aria-current', 'location');
@@ -236,7 +253,7 @@
 
       for (const lesson of lessons) {
         const player = lesson.querySelector('.player');
-        if (categoryMenu.open && selectedHash === '#' + lesson.id) {
+        if (!directYouTube && categoryMenu.open && selectedHash === '#' + lesson.id) {
           const template = lesson.querySelector('template');
           if (!player) template.after(template.content.cloneNode(true));
         } else {
@@ -247,6 +264,7 @@
 
     categoryMenu.open = [...categories].some(category => category.hash === window.location.hash);
     categoryMenu.addEventListener('toggle', updateCategory);
+    mobileLayout.addEventListener('change', updateCategory);
     window.addEventListener('hashchange', updateCategory);
     updateCategory();
   </script>
