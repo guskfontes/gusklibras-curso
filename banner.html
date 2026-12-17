@@ -60,12 +60,46 @@ p {
 @media (prefers-reduced-motion: reduce) {
   .banner::before, h1, p { animation: none; }
 }
+.youtube {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  min-height: 36px;
+  margin-top: .6rem;
+  padding: .3rem .7rem;
+  border: 1px solid #ffffff54;
+  border-radius: .55rem;
+  background: #101e32;
+  color: #f7faff;
+  font-size: .875rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+.youtube:hover { background: #244360; }
+.youtube:focus-visible { outline: 3px solid #a5ebd2; outline-offset: 2px; }
+.youtube-icon {
+  display: grid;
+  place-items: center;
+  width: 1.35rem;
+  height: .94rem;
+  border-radius: .24rem;
+  background: #e00016;
+}
+.youtube-icon::after {
+  content: "";
+  margin-left: 2px;
+  border-block: .22rem solid transparent;
+  border-left: .35rem solid white;
+}
 </style>
 </head>
 <body>
 <header class="banner">
   <h1>GUSK<span>LIBRAS</span></h1>
   <p>Curso de Libras</p>
+  <a class="youtube" href="https://www.youtube.com/@GuskLibras/featured" target="_blank" rel="noopener noreferrer" aria-label="Canal GUSKLIBRAS no YouTube (abre em nova aba)">
+    <span class="youtube-icon" aria-hidden="true"></span> YouTube
+  </a>
 </header>
 </body>
 </html>
