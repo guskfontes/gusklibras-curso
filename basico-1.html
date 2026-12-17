@@ -39,7 +39,7 @@
     .categorias { margin-top: .5rem; }
     .categorias ul {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr));
       gap: .5rem;
       margin: 0;
       padding: .55rem;
@@ -205,8 +205,9 @@
     const lessons = document.querySelectorAll('.aulas-categoria > .lesson');
 
     function updateCategory() {
+      const selectedHash = window.location.hash;
       for (const category of categories) {
-        if (category.hash === location.hash) {
+        if (category.hash === selectedHash) {
           category.setAttribute('aria-current', 'location');
         } else {
           category.removeAttribute('aria-current');
@@ -215,7 +216,7 @@
 
       for (const lesson of lessons) {
         const player = lesson.querySelector('.player');
-        if (lesson.matches(':target')) {
+        if (selectedHash === '#' + lesson.id) {
           const template = lesson.querySelector('template');
           if (!player) template.after(template.content.cloneNode(true));
         } else {
