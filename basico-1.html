@@ -7,6 +7,7 @@
   <link rel="stylesheet" href="./design-system.css?v=empatia-1">
   <style>
     .catalogo h1 { color: #f7faff; font-size: clamp(1.5rem, 3vw, 2rem); }
+    .aulas-categoria:has(.lesson:target) { margin-top: 1.25rem; }
     .aulas-categoria > .lesson:not(:target) { display: none; }
 
     body {
@@ -105,8 +106,7 @@
           <li><a href="#empatia">Empatia</a></li>
         </ul>
       </nav>
-    </details>
-    <div class="aulas-categoria">
+      <div class="aulas-categoria">
 <article class="lesson" id="cumprimento" tabindex="-1" aria-labelledby="lesson-1-title">
   <header class="lesson-heading">
     <p class="lesson-meta"><span class="brand">GUSKLIBRAS</span><span aria-hidden="true">·</span><span>Básico 1 · Aula 01</span></p>
@@ -197,7 +197,8 @@
   </template>
   <a class="video-link" href="https://www.youtube.com/shorts/MoBhhUihcsU" target="_blank" rel="noopener noreferrer">Assistir no YouTube</a>
 </article>
-</div>
+      </div>
+    </details>
   </main>
   <script>
     const categoryMenu = document.querySelector('.menu-categorias');
@@ -216,7 +217,7 @@
 
       for (const lesson of lessons) {
         const player = lesson.querySelector('.player');
-        if (selectedHash === '#' + lesson.id) {
+        if (categoryMenu.open && selectedHash === '#' + lesson.id) {
           const template = lesson.querySelector('template');
           if (!player) template.after(template.content.cloneNode(true));
         } else {
@@ -225,6 +226,8 @@
       }
     }
 
+    categoryMenu.open = [...categories].some(category => category.hash === window.location.hash);
+    categoryMenu.addEventListener('toggle', updateCategory);
     window.addEventListener('hashchange', updateCategory);
     updateCategory();
   </script>
