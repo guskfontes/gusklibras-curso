@@ -7,7 +7,6 @@
   <link rel="stylesheet" href="./design-system.css">
   <style>
     body { background: #176457; }
-    .page-banner { display: block; width: 100%; height: clamp(144px, 19vw, 220px); border: 0; }
     .catalogo h1 { color: #f7faff; font-size: clamp(1.5rem, 3vw, 2rem); }
     .catalogo .aulas { grid-auto-rows: 1fr; align-items: stretch; }
     .catalogo .aulas .lesson {
@@ -19,10 +18,102 @@
     @media (max-width: 48rem) {
       .catalogo .aulas { grid-auto-rows: auto; }
     }
+
+.banner {
+  color: #f7faff;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  height: clamp(144px, 19vw, 220px);
+  place-content: center;
+  justify-items: center;
+  padding: 1rem;
+  text-align: center;
+  background: #101e32;
+}
+.banner::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -28%;
+  background:
+    radial-gradient(ellipse at 75% 22%, #176457 0%, transparent 51%),
+    repeating-linear-gradient(125deg, transparent 0 37px, #a5ebd219 38px, transparent 39px 76px);
+  animation: campo 2.2s cubic-bezier(.2,.8,.2,1) both;
+}
+.banner h1 {
+  margin: 0;
+  font-size: clamp(1.75rem, 6.5vw, 5rem);
+  font-weight: 850;
+  line-height: .99;
+  letter-spacing: -.06em;
+  animation: revelar .85s cubic-bezier(.2,.8,.2,1) both;
+}
+.banner h1 span { color: #a5ebd2; }
+.banner p {
+  margin: .7rem 0 0;
+  color: #d2e8e4;
+  font-size: clamp(.9rem, 1.8vw, 1.1rem);
+  font-weight: 650;
+  animation: subir .7s .27s ease-out both;
+}
+@keyframes revelar {
+  from { clip-path: inset(0 100% 0 0); transform: translateX(-14px); }
+  to { clip-path: inset(0); transform: translateX(0); }
+}
+@keyframes subir {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes campo {
+  from { transform: translate3d(9%, 7%, 0); opacity: .35; }
+  to { transform: translate3d(0, 0, 0); opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .banner::before, .banner h1, .banner p { animation: none; }
+}
+.youtube {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  min-height: 36px;
+  margin-top: .6rem;
+  padding: .3rem .7rem;
+  border: 1px solid #ffffff54;
+  border-radius: .55rem;
+  background: #101e32;
+  color: #f7faff;
+  font-size: .875rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+.youtube:hover { background: #244360; }
+.youtube:focus-visible { outline: 3px solid #a5ebd2; outline-offset: 2px; }
+.youtube-icon {
+  display: grid;
+  place-items: center;
+  width: 1.35rem;
+  height: .94rem;
+  border-radius: .24rem;
+  background: #e00016;
+}
+.youtube-icon::after {
+  content: "";
+  margin-left: 2px;
+  border-block: .22rem solid transparent;
+  border-left: .35rem solid white;
+}
   </style>
 </head>
 <body>
-  <iframe class="page-banner" src="./banner.html" title="GUSKLIBRAS · Curso de Libras"></iframe>
+  <header class="banner">
+  <h1>GUSK<span>LIBRAS</span></h1>
+  <p>Curso de Libras</p>
+  <a class="youtube" href="https://www.youtube.com/@GuskLibras/featured" target="_blank" rel="noopener noreferrer" aria-label="Canal GUSKLIBRAS no YouTube (abre em nova aba)">
+    <span class="youtube-icon" aria-hidden="true"></span> Canal no YouTube
+  </a>
+</header>
   <main class="catalogo">
     <h1>Básico 1</h1>
     <div class="aulas">
@@ -61,12 +152,12 @@
 <article class="lesson" aria-labelledby="lesson-3-title">
   <header class="lesson-heading">
     <p class="lesson-meta"><span class="brand">GUSKLIBRAS</span><span aria-hidden="true">·</span><span>Básico 1 · Aula 03</span></p>
-    <h2 id="lesson-3-title">Números Cardinais | Do 0 ao 100</h2>
+    <h2 id="lesson-3-title">Números Cardinais</h2>
     <p class="lesson-goal">Aprenda a sinalizar os números cardinais de 0 a 100 em Libras.</p>
   </header>
   <iframe loading="lazy"
     class="player"
-    title="Básico 1 · Aula 03 de Libras: Números Cardinais | Do 0 ao 100"
+    title="Básico 1 · Aula 03 de Libras: Números Cardinais"
     src="https://www.youtube.com/embed/2l5L8bpaJxU?playsinline=1"
     referrerpolicy="strict-origin-when-cross-origin"
     allow="encrypted-media; picture-in-picture; fullscreen"
