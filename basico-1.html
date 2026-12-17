@@ -9,6 +9,16 @@
     body { background: #176457; }
     .page-banner { display: block; width: 100%; height: clamp(144px, 19vw, 220px); border: 0; }
     .catalogo h1 { color: #f7faff; font-size: clamp(1.5rem, 3vw, 2rem); }
+    .catalogo .aulas { grid-auto-rows: 1fr; align-items: stretch; }
+    .catalogo .aulas .lesson {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: 1fr auto auto;
+      grid-template-areas: "heading" "video" "link";
+    }
+    .catalogo .aulas .video-link { justify-self: start; }
+    @media (max-width: 48rem) {
+      .catalogo .aulas { grid-auto-rows: auto; }
+    }
   </style>
 </head>
 <body>
