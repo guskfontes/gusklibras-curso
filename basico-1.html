@@ -8,16 +8,7 @@
   <style>
     body { background: #176457; }
     .catalogo h1 { color: #f7faff; font-size: clamp(1.5rem, 3vw, 2rem); }
-    .catalogo .aulas { grid-auto-rows: 1fr; align-items: stretch; }
-    .catalogo .aulas .lesson {
-      grid-template-columns: minmax(0, 1fr);
-      grid-template-rows: 1fr auto auto;
-      grid-template-areas: "heading" "video" "link";
-    }
-    .catalogo .aulas .video-link { justify-self: start; }
-    @media (max-width: 48rem) {
-      .catalogo .aulas { grid-auto-rows: auto; }
-    }
+    .aulas-categoria > .lesson:not(:target) { display: none; }
 
 .banner {
   color: #f7faff;
@@ -124,10 +115,7 @@
       text-decoration: none;
     }
     .categorias a:hover,
-    .catalogo:has(#cumprimento:target) .categorias a[href="#cumprimento"],
-    .catalogo:has(#alfabeto:target) .categorias a[href="#alfabeto"],
-    .catalogo:has(#numeros:target) .categorias a[href="#numeros"],
-    .catalogo:has(#pronomes-pessoais:target) .categorias a[href="#pronomes-pessoais"] {
+    .categorias a[aria-current="location"] {
       background: #a5ebd2;
       border-color: #a5ebd2;
       color: #101e32;
@@ -143,6 +131,7 @@
       .categorias a { transition: background-color .18s, color .18s, border-color .18s; }
     }
   </style>
+  <noscript><style>.aulas-categoria .player { display: none; }</style></noscript>
 </head>
 <body>
   <header class="banner">
@@ -162,7 +151,7 @@
         <li><a href="#pronomes-pessoais">Pronomes Pessoais</a></li>
       </ul>
     </nav>
-    <div class="aulas">
+    <div class="aulas-categoria">
 <article class="lesson" id="cumprimento" tabindex="-1" aria-labelledby="lesson-1-title">
   <header class="lesson-heading">
     <p class="lesson-meta"><span class="brand">GUSKLIBRAS</span><span aria-hidden="true">·</span><span>Básico 1 · Aula 01</span></p>
@@ -172,7 +161,7 @@
   <iframe loading="lazy"
     class="player"
     title="Básico 1 · Aula 01 de Libras: Cumprimento"
-    src="https://www.youtube.com/embed/YklQ0x4n8Xs?playsinline=1"
+    data-src="https://www.youtube.com/embed/YklQ0x4n8Xs?playsinline=1"
     referrerpolicy="strict-origin-when-cross-origin"
     allow="encrypted-media; picture-in-picture; fullscreen"
     allowfullscreen
@@ -188,7 +177,7 @@
   <iframe loading="lazy"
     class="player"
     title="Básico 1 · Aula 02 de Libras: Alfabeto"
-    src="https://www.youtube.com/embed/VLWGl0wuy-8?playsinline=1"
+    data-src="https://www.youtube.com/embed/VLWGl0wuy-8?playsinline=1"
     referrerpolicy="strict-origin-when-cross-origin"
     allow="encrypted-media; picture-in-picture; fullscreen"
     allowfullscreen
@@ -204,7 +193,7 @@
   <iframe loading="lazy"
     class="player"
     title="Básico 1 · Aula 03 de Libras: Números Cardinais"
-    src="https://www.youtube.com/embed/2l5L8bpaJxU?playsinline=1"
+    data-src="https://www.youtube.com/embed/2l5L8bpaJxU?playsinline=1"
     referrerpolicy="strict-origin-when-cross-origin"
     allow="encrypted-media; picture-in-picture; fullscreen"
     allowfullscreen
@@ -220,7 +209,7 @@
   <iframe loading="lazy"
     class="player"
     title="Básico 1 · Aula 04 de Libras: Pronomes Pessoais"
-    src="https://www.youtube.com/embed/oIoXzB3RtUs?playsinline=1"
+    data-src="https://www.youtube.com/embed/oIoXzB3RtUs?playsinline=1"
     referrerpolicy="strict-origin-when-cross-origin"
     allow="encrypted-media; picture-in-picture; fullscreen"
     allowfullscreen
@@ -229,5 +218,31 @@
 </article>
 </div>
   </main>
+  <script>
+    const categories = document.querySelectorAll('.categorias a');
+    const lessons = document.querySelectorAll('.aulas-categoria > .lesson');
+
+    function updateCategory() {
+      for (const category of categories) {
+        if (category.hash === location.hash) {
+          category.setAttribute('aria-current', 'location');
+        } else {
+          category.removeAttribute('aria-current');
+        }
+      }
+
+      for (const lesson of lessons) {
+        const player = lesson.querySelector('.player');
+        if (lesson.matches(':target')) {
+          if (!player.hasAttribute('src')) player.src = player.dataset.src;
+        } else {
+          player.removeAttribute('src');
+        }
+      }
+    }
+
+    window.addEventListener('hashchange', updateCategory);
+    updateCategory();
+  </script>
 </body>
 </html>
