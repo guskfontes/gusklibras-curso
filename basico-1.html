@@ -6,93 +6,107 @@
   <title>GUSKLIBRAS · Básico 1</title>
   <link rel="stylesheet" href="./design-system.css">
   <style>
-    body { background: #176457; }
     .catalogo h1 { color: #f7faff; font-size: clamp(1.5rem, 3vw, 2rem); }
     .aulas-categoria > .lesson:not(:target) { display: none; }
 
-.banner {
-  color: #f7faff;
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  display: grid;
-  height: clamp(144px, 19vw, 220px);
-  place-content: center;
-  justify-items: center;
-  padding: 1rem;
-  text-align: center;
-  background: #101e32;
-}
-.banner::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: -28%;
-  background:
-    radial-gradient(ellipse at 75% 22%, #176457 0%, transparent 51%),
-    repeating-linear-gradient(125deg, transparent 0 37px, #a5ebd219 38px, transparent 39px 76px);
-  animation: campo 2.2s cubic-bezier(.2,.8,.2,1) both;
-}
-.banner h1 {
-  margin: 0;
-  font-size: clamp(1.75rem, 6.5vw, 5rem);
-  font-weight: 850;
-  line-height: .99;
-  letter-spacing: -.06em;
-  animation: revelar .85s cubic-bezier(.2,.8,.2,1) both;
-}
-.banner h1 span { color: #a5ebd2; }
-.banner p {
-  margin: .7rem 0 0;
-  color: #d2e8e4;
-  font-size: clamp(.9rem, 1.8vw, 1.1rem);
-  font-weight: 650;
-  animation: subir .7s .27s ease-out both;
-}
-@keyframes revelar {
-  from { clip-path: inset(0 100% 0 0); transform: translateX(-14px); }
-  to { clip-path: inset(0); transform: translateX(0); }
-}
-@keyframes subir {
-  from { opacity: 0; transform: translateY(10px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-@keyframes campo {
-  from { transform: translate3d(9%, 7%, 0); opacity: .35; }
-  to { transform: translate3d(0, 0, 0); opacity: 1; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .banner::before, .banner h1, .banner p { animation: none; }
-}
-.youtube {
-  position: absolute;
-  inset-inline-end: clamp(.55rem, 2vw, 1.25rem);
-  inset-block-end: .4rem;
-  display: grid;
-  width: 44px;
-  height: 44px;
-  place-items: center;
-  border-radius: .55rem;
-}
-.youtube:hover { background: #244360; }
-.youtube:focus-visible { outline: 3px solid #a5ebd2; outline-offset: 2px; }
-.youtube-icon {
-  display: grid;
-  place-items: center;
-  width: 1.35rem;
-  height: .94rem;
-  border-radius: .24rem;
-  background: #e00016;
-}
-.youtube-icon::after {
-  content: "";
-  margin-left: 2px;
-  border-block: .22rem solid transparent;
-  border-left: .35rem solid white;
-}
+    body {
+      min-height: 100vh;
+      color-scheme: dark;
+      background: radial-gradient(ellipse at 85% 0, #162e3f, transparent 42rem), #0a1321;
+    }
+    .banner {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 1rem;
+      width: min(calc(100% - 2rem), 72rem);
+      margin: clamp(1rem, 4vw, 3rem) auto 0;
+      padding: clamp(1.15rem, 4vw, 3.25rem);
+      border: 1px solid #28405b;
+      border-radius: 1.25rem;
+      background: radial-gradient(ellipse at top right, #24514f, transparent 60%), #101e32;
+      color: #f7faff;
+    }
+    .banner::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      inset: -55%;
+      background:
+        radial-gradient(ellipse at 65% 45%, #a5ebd254, transparent 28%),
+        radial-gradient(ellipse at 45% 51%, #498ccd50, transparent 32%);
+      pointer-events: none;
+    }
+    .banner-actions { display: flex; flex-direction: column; gap: .35rem; }
+    .motion-toggle {
+      display: none;
+      width: 44px;
+      height: 44px;
+      place-items: center;
+      border: 1px solid #62849a;
+      border-radius: .75rem;
+      background: #132b41;
+      color: #a5ebd2;
+      font: inherit;
+      cursor: pointer;
+    }
+    .motion-toggle:hover { background: #23445b; }
+    .banner[data-paused]::before { animation-play-state: paused; }
+    @keyframes luz-banner {
+      from { transform: translate3d(-18%, -6%, 0) rotate(-12deg); }
+      to { transform: translate3d(16%, 8%, 0) rotate(11deg); }
+    }
+    .banner h1 {
+      margin: 0;
+      font-size: clamp(1.3rem, 5vw, 3.6rem);
+      font-weight: 850;
+      line-height: 1.05;
+      letter-spacing: -.055em;
+    }
+    .banner h1 span { color: #a5ebd2; }
+    .banner p { margin: .38rem 0 0; color: #c8d7e8; font-size: .9rem; }
+    .youtube {
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      border: 1px solid #62849a;
+      border-radius: .75rem;
+      background: #132b41;
+    }
+    .youtube:hover { background: #23445b; }
+    .youtube-icon {
+      display: grid;
+      place-items: center;
+      width: 1.35rem;
+      height: .95rem;
+      border-radius: .25rem;
+      background: #cf0021;
+    }
+    .youtube-icon::after {
+      content: "";
+      margin-left: 2px;
+      border-block: .22rem solid transparent;
+      border-left: .35rem solid white;
+    }
+    .catalogo {
+      width: min(calc(100% - 2rem), 72rem);
+      padding: clamp(1.3rem, 3.5vw, 2.5rem) 0;
+    }
+    .catalogo h1 {
+      font-family: system-ui, sans-serif;
+      letter-spacing: -.045em;
+    }
+    @keyframes subir {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
     .menu-categorias { margin-block: 0 1.25rem; }
     .menu-categorias summary {
-      width: fit-content;
+      width: 100%;
       min-height: 2.75rem;
       padding: .55rem .8rem;
       border: 1px solid #62849a;
@@ -106,15 +120,15 @@
     .menu-categorias summary::marker { color: #a5ebd2; }
     .categorias { margin-top: .5rem; }
     .categorias ul {
-      display: flex;
-      flex-wrap: wrap;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
       gap: .5rem;
       margin: 0;
       padding: .55rem;
       list-style: none;
       border: 1px solid #ffffff36;
       border-radius: 1rem;
-      background: #102d38;
+      background: #101e32;
     }
     .categorias a {
       display: flex;
@@ -134,26 +148,38 @@
       border-color: #a5ebd2;
       color: #101e32;
     }
-    .lesson { scroll-margin-top: 5rem; }
+    .lesson { scroll-margin-top: 6rem; }
     .lesson:target {
       outline: 2px solid #a5ebd2;
       outline-offset: 2px;
     }
     @media (prefers-reduced-motion: no-preference) {
       html { scroll-behavior: smooth; }
+      .banner::before { animation: luz-banner 12s ease-in-out infinite alternate; }
+      .banner h1 { animation: subir .85s ease-out both; }
+      .banner p { animation: subir .7s .2s ease-out both; }
+      .motion-toggle:not([hidden]) { display: grid; }
       .menu-categorias[open] .categorias { animation: subir .9s ease-out both; }
       .aulas-categoria > .lesson:target { animation: subir .9s ease-out both; }
       .categorias a { transition: background-color .18s, color .18s, border-color .18s; }
     }
   </style>
+
+
+
 </head>
 <body>
   <header class="banner">
-  <h1>GUSK<span>LIBRAS</span></h1>
-  <p>Curso de Libras</p>
+  <div>
+    <h1>GUSK<span>LIBRAS</span></h1>
+    <p>Curso de Libras</p>
+  </div>
+  <div class="banner-actions">
   <a class="youtube" href="https://www.youtube.com/@GuskLibras/featured" target="_blank" rel="noopener noreferrer" aria-label="Canal GUSKLIBRAS no YouTube (abre em nova aba)">
     <span class="youtube-icon" aria-hidden="true"></span>
   </a>
+  <button class="motion-toggle" type="button" aria-label="Pausar animação do banner" hidden>Ⅱ</button>
+  </div>
 </header>
   <main class="catalogo">
     <h1>Básico 1</h1>
@@ -268,9 +294,13 @@
       }
     }
 
-    categoryMenu.addEventListener('click', (event) => {
-      if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-      if (event.target.closest('.categorias a')) categoryMenu.open = false;
+    const banner = document.querySelector('.banner');
+    const motionToggle = banner.querySelector('.motion-toggle');
+    motionToggle.hidden = false;
+    motionToggle.addEventListener('click', () => {
+      const paused = banner.toggleAttribute('data-paused');
+      motionToggle.setAttribute('aria-label', paused ? 'Retomar animação do banner' : 'Pausar animação do banner');
+      motionToggle.textContent = paused ? '▶' : 'Ⅱ';
     });
 
     window.addEventListener('hashchange', updateCategory);
