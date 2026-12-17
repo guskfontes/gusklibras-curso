@@ -131,7 +131,6 @@
       .categorias a { transition: background-color .18s, color .18s, border-color .18s; }
     }
   </style>
-  <noscript><style>.aulas-categoria .player { display: none; }</style></noscript>
 </head>
 <body>
   <header class="banner">
@@ -158,14 +157,16 @@
     <h2 id="lesson-1-title">Cumprimento</h2>
     <p class="lesson-goal">Pratique como iniciar um encontro em Libras.</p>
   </header>
-  <iframe loading="lazy"
-    class="player"
-    title="Básico 1 · Aula 01 de Libras: Cumprimento"
-    data-src="https://www.youtube.com/embed/YklQ0x4n8Xs?playsinline=1"
-    referrerpolicy="strict-origin-when-cross-origin"
-    allow="encrypted-media; picture-in-picture; fullscreen"
-    allowfullscreen
-  ></iframe>
+  <template>
+    <iframe loading="lazy"
+      class="player"
+      title="Básico 1 · Aula 01 de Libras: Cumprimento"
+      src="https://www.youtube.com/embed/YklQ0x4n8Xs?playsinline=1"
+      referrerpolicy="strict-origin-when-cross-origin"
+      allow="encrypted-media; picture-in-picture; fullscreen"
+      allowfullscreen
+    ></iframe>
+  </template>
   <a class="video-link" href="https://youtu.be/YklQ0x4n8Xs" target="_blank" rel="noopener noreferrer">Assistir no YouTube</a>
 </article>
 <article class="lesson" id="alfabeto" tabindex="-1" aria-labelledby="lesson-2-title">
@@ -174,14 +175,16 @@
     <h2 id="lesson-2-title">Alfabeto</h2>
     <p class="lesson-goal">Conheça o alfabeto manual da Libras e pratique soletrando seu nome.</p>
   </header>
-  <iframe loading="lazy"
-    class="player"
-    title="Básico 1 · Aula 02 de Libras: Alfabeto"
-    data-src="https://www.youtube.com/embed/VLWGl0wuy-8?playsinline=1"
-    referrerpolicy="strict-origin-when-cross-origin"
-    allow="encrypted-media; picture-in-picture; fullscreen"
-    allowfullscreen
-  ></iframe>
+  <template>
+    <iframe loading="lazy"
+      class="player"
+      title="Básico 1 · Aula 02 de Libras: Alfabeto"
+      src="https://www.youtube.com/embed/VLWGl0wuy-8?playsinline=1"
+      referrerpolicy="strict-origin-when-cross-origin"
+      allow="encrypted-media; picture-in-picture; fullscreen"
+      allowfullscreen
+    ></iframe>
+  </template>
   <a class="video-link" href="https://youtu.be/VLWGl0wuy-8" target="_blank" rel="noopener noreferrer">Assistir no YouTube</a>
 </article>
 <article class="lesson" id="numeros" tabindex="-1" aria-labelledby="lesson-3-title">
@@ -190,14 +193,16 @@
     <h2 id="lesson-3-title">Números Cardinais</h2>
     <p class="lesson-goal">Aprenda a sinalizar os números cardinais de 0 a 100 em Libras.</p>
   </header>
-  <iframe loading="lazy"
-    class="player"
-    title="Básico 1 · Aula 03 de Libras: Números Cardinais"
-    data-src="https://www.youtube.com/embed/2l5L8bpaJxU?playsinline=1"
-    referrerpolicy="strict-origin-when-cross-origin"
-    allow="encrypted-media; picture-in-picture; fullscreen"
-    allowfullscreen
-  ></iframe>
+  <template>
+    <iframe loading="lazy"
+      class="player"
+      title="Básico 1 · Aula 03 de Libras: Números Cardinais"
+      src="https://www.youtube.com/embed/2l5L8bpaJxU?playsinline=1"
+      referrerpolicy="strict-origin-when-cross-origin"
+      allow="encrypted-media; picture-in-picture; fullscreen"
+      allowfullscreen
+    ></iframe>
+  </template>
   <a class="video-link" href="https://youtu.be/2l5L8bpaJxU" target="_blank" rel="noopener noreferrer">Assistir no YouTube</a>
 </article>
 <article class="lesson" id="pronomes-pessoais" tabindex="-1" aria-labelledby="lesson-4-title">
@@ -206,14 +211,16 @@
     <h2 id="lesson-4-title">Pronomes Pessoais</h2>
     <p class="lesson-goal">Aprenda a usar os pronomes pessoais em Libras para indicar quem fala, com quem se fala e de quem se fala.</p>
   </header>
-  <iframe loading="lazy"
-    class="player"
-    title="Básico 1 · Aula 04 de Libras: Pronomes Pessoais"
-    data-src="https://www.youtube.com/embed/oIoXzB3RtUs?playsinline=1"
-    referrerpolicy="strict-origin-when-cross-origin"
-    allow="encrypted-media; picture-in-picture; fullscreen"
-    allowfullscreen
-  ></iframe>
+  <template>
+    <iframe loading="lazy"
+      class="player"
+      title="Básico 1 · Aula 04 de Libras: Pronomes Pessoais"
+      src="https://www.youtube.com/embed/oIoXzB3RtUs?playsinline=1"
+      referrerpolicy="strict-origin-when-cross-origin"
+      allow="encrypted-media; picture-in-picture; fullscreen"
+      allowfullscreen
+    ></iframe>
+  </template>
   <a class="video-link" href="https://youtu.be/oIoXzB3RtUs" target="_blank" rel="noopener noreferrer">Assistir no YouTube</a>
 </article>
 </div>
@@ -234,9 +241,10 @@
       for (const lesson of lessons) {
         const player = lesson.querySelector('.player');
         if (lesson.matches(':target')) {
-          if (!player.hasAttribute('src')) player.src = player.dataset.src;
+          const template = lesson.querySelector('template');
+          if (!player) template.after(template.content.cloneNode(true));
         } else {
-          player.removeAttribute('src');
+          player?.remove();
         }
       }
     }
