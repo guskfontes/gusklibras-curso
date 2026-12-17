@@ -40,21 +40,6 @@
         radial-gradient(ellipse at 45% 51%, #498ccd50, transparent 32%);
       pointer-events: none;
     }
-    .banner-actions { display: flex; flex-direction: column; gap: .35rem; }
-    .motion-toggle {
-      display: none;
-      width: 44px;
-      height: 44px;
-      place-items: center;
-      border: 1px solid #62849a;
-      border-radius: .75rem;
-      background: #132b41;
-      color: #a5ebd2;
-      font: inherit;
-      cursor: pointer;
-    }
-    .motion-toggle:hover { background: #23445b; }
-    .banner[data-paused]::before { animation-play-state: paused; }
     @keyframes luz-banner {
       from { transform: translate3d(-18%, -6%, 0) rotate(-12deg); }
       to { transform: translate3d(16%, 8%, 0) rotate(11deg); }
@@ -158,7 +143,6 @@
       .banner::before { animation: luz-banner 12s ease-in-out infinite alternate; }
       .banner h1 { animation: subir .85s ease-out both; }
       .banner p { animation: subir .7s .2s ease-out both; }
-      .motion-toggle:not([hidden]) { display: grid; }
       .menu-categorias[open] .categorias { animation: subir .9s ease-out both; }
       .aulas-categoria > .lesson:target { animation: subir .9s ease-out both; }
       .categorias a { transition: background-color .18s, color .18s, border-color .18s; }
@@ -174,12 +158,9 @@
     <h1>GUSK<span>LIBRAS</span></h1>
     <p>Curso de Libras</p>
   </div>
-  <div class="banner-actions">
   <a class="youtube" href="https://www.youtube.com/@GuskLibras/featured" target="_blank" rel="noopener noreferrer" aria-label="Canal GUSKLIBRAS no YouTube (abre em nova aba)">
     <span class="youtube-icon" aria-hidden="true"></span>
   </a>
-  <button class="motion-toggle" type="button" aria-label="Pausar animação do banner" hidden>Ⅱ</button>
-  </div>
 </header>
   <main class="catalogo">
     <h1>Básico 1</h1>
@@ -293,15 +274,6 @@
         }
       }
     }
-
-    const banner = document.querySelector('.banner');
-    const motionToggle = banner.querySelector('.motion-toggle');
-    motionToggle.hidden = false;
-    motionToggle.addEventListener('click', () => {
-      const paused = banner.toggleAttribute('data-paused');
-      motionToggle.setAttribute('aria-label', paused ? 'Retomar animação do banner' : 'Pausar animação do banner');
-      motionToggle.textContent = paused ? '▶' : 'Ⅱ';
-    });
 
     window.addEventListener('hashchange', updateCategory);
     updateCategory();
