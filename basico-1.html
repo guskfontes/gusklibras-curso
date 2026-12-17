@@ -99,6 +99,49 @@
   border-block: .22rem solid transparent;
   border-left: .35rem solid white;
 }
+    .categorias { margin-block: 0 1.25rem; }
+    .categorias ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .5rem;
+      margin: 0;
+      padding: .55rem;
+      list-style: none;
+      border: 1px solid #ffffff36;
+      border-radius: 1rem;
+      background: #102d38;
+    }
+    .categorias a {
+      display: flex;
+      min-height: 44px;
+      align-items: center;
+      padding: .5rem .8rem;
+      border: 1px solid #a5ebd251;
+      border-radius: .65rem;
+      color: #f7faff;
+      font-size: .9rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .categorias a:hover,
+    .catalogo:has(#cumprimento:target) .categorias a[href="#cumprimento"],
+    .catalogo:has(#alfabeto:target) .categorias a[href="#alfabeto"],
+    .catalogo:has(#numeros:target) .categorias a[href="#numeros"],
+    .catalogo:has(#pronomes-pessoais:target) .categorias a[href="#pronomes-pessoais"] {
+      background: #a5ebd2;
+      border-color: #a5ebd2;
+      color: #101e32;
+    }
+    .lesson { scroll-margin-top: 1rem; }
+    .lesson:target {
+      outline: 2px solid #a5ebd2;
+      outline-offset: 2px;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      html { scroll-behavior: smooth; }
+      .categorias { animation: subir .45s ease-out both; }
+      .categorias a { transition: background-color .18s, color .18s, border-color .18s; }
+    }
   </style>
 </head>
 <body>
@@ -111,8 +154,16 @@
 </header>
   <main class="catalogo">
     <h1>Básico 1</h1>
+    <nav class="categorias" aria-label="Categorias do Básico 1">
+      <ul>
+        <li><a href="#cumprimento">Cumprimento</a></li>
+        <li><a href="#alfabeto">Alfabeto</a></li>
+        <li><a href="#numeros">Números</a></li>
+        <li><a href="#pronomes-pessoais">Pronomes Pessoais</a></li>
+      </ul>
+    </nav>
     <div class="aulas">
-<article class="lesson" aria-labelledby="lesson-1-title">
+<article class="lesson" id="cumprimento" tabindex="-1" aria-labelledby="lesson-1-title">
   <header class="lesson-heading">
     <p class="lesson-meta"><span class="brand">GUSKLIBRAS</span><span aria-hidden="true">·</span><span>Básico 1 · Aula 01</span></p>
     <h2 id="lesson-1-title">Cumprimento</h2>
@@ -128,7 +179,7 @@
   ></iframe>
   <a class="video-link" href="https://youtu.be/YklQ0x4n8Xs" target="_blank" rel="noopener noreferrer">Assistir no YouTube</a>
 </article>
-<article class="lesson" aria-labelledby="lesson-2-title">
+<article class="lesson" id="alfabeto" tabindex="-1" aria-labelledby="lesson-2-title">
   <header class="lesson-heading">
     <p class="lesson-meta"><span class="brand">GUSKLIBRAS</span><span aria-hidden="true">·</span><span>Básico 1 · Aula 02</span></p>
     <h2 id="lesson-2-title">Alfabeto</h2>
@@ -144,7 +195,7 @@
   ></iframe>
   <a class="video-link" href="https://youtu.be/VLWGl0wuy-8" target="_blank" rel="noopener noreferrer">Assistir no YouTube</a>
 </article>
-<article class="lesson" aria-labelledby="lesson-3-title">
+<article class="lesson" id="numeros" tabindex="-1" aria-labelledby="lesson-3-title">
   <header class="lesson-heading">
     <p class="lesson-meta"><span class="brand">GUSKLIBRAS</span><span aria-hidden="true">·</span><span>Básico 1 · Aula 03</span></p>
     <h2 id="lesson-3-title">Números Cardinais</h2>
@@ -160,7 +211,7 @@
   ></iframe>
   <a class="video-link" href="https://youtu.be/2l5L8bpaJxU" target="_blank" rel="noopener noreferrer">Assistir no YouTube</a>
 </article>
-<article class="lesson" aria-labelledby="lesson-4-title">
+<article class="lesson" id="pronomes-pessoais" tabindex="-1" aria-labelledby="lesson-4-title">
   <header class="lesson-heading">
     <p class="lesson-meta"><span class="brand">GUSKLIBRAS</span><span aria-hidden="true">·</span><span>Básico 1 · Aula 04</span></p>
     <h2 id="lesson-4-title">Pronomes Pessoais</h2>
