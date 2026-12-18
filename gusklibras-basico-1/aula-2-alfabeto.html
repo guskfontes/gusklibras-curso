@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+try {
+  const saved = localStorage.getItem('gusklibras-theme');
+  if (saved === 'dark' || saved === 'light') document.documentElement.dataset.theme = saved;
+} catch {}
+</script>
+<title>Alfabeto Manual | GUSKLIBRAS Básico 1</title>
+<link rel="stylesheet" href="design-system.css?v=1">
+<style>
+
+
+.alphabet{grid-template-columns:repeat(auto-fit,minmax(3.2rem,1fr))}.alphabet li{text-align:center;padding:.65rem .2rem}
+#video a{display:inline-flex;padding:.55rem 1rem;border:1px solid var(--line);border-radius:10px;color:var(--brand);font-weight:700}
+.video-preview{margin-top:1rem;padding:1rem 1.25rem;background:var(--soft);border-radius:14px}.video-preview p:first-child{margin-top:0}.video-preview a{display:inline-flex;align-items:center;min-height:44px}
+</style>
+</head>
+<body>
+<header><div class="wrap top"><div class="brand-name"><span>GUSKLIBRAS</span><small>Prof: Gustavo Fontes</small></div><div class="top-tools"><span>Básico 1</span><button class="theme-toggle" type="button" id="theme-toggle" aria-pressed="false">Modo escuro</button></div></div></header>
+<main class="wrap">
+<div class="slide-heading"><h1>Alfabeto Manual</h1><button type="button" id="fullscreen" hidden>Tela cheia</button></div>
+<nav class="controls" aria-label="Controles da apresentação" hidden>
+  <button type="button" id="previous">Anterior</button>
+  <span id="position" aria-live="polite"></span>
+  <button type="button" id="next">Próximo</button>
+</nav>
+<section id="abertura" class="slide cover" aria-labelledby="abertura-title">
+  <div class="cover-art" aria-hidden="true"></div>
+  <div class="cover-content">
+    <p class="cover-number">Aula 2</p>
+    <h2 id="abertura-title" tabindex="-1">Alfabeto Manual</h2>
+
+  </div>
+</section>
+<section id="sinais" class="slide" aria-labelledby="sinais-title">
+  <h2 id="sinais-title" tabindex="-1">Alfabeto manual</h2>
+  <p>Pratique de A a Z. Observe a configuração da mão e o movimento de cada letra na videoaula.</p>
+  <ul class="cards alphabet" aria-label="Letras de A a Z"><li><strong>A</strong></li><li><strong>B</strong></li><li><strong>C</strong></li><li><strong>D</strong></li><li><strong>E</strong></li><li><strong>F</strong></li><li><strong>G</strong></li><li><strong>H</strong></li><li><strong>I</strong></li><li><strong>J</strong></li><li><strong>K</strong></li><li><strong>L</strong></li><li><strong>M</strong></li><li><strong>N</strong></li><li><strong>O</strong></li><li><strong>P</strong></li><li><strong>Q</strong></li><li><strong>R</strong></li><li><strong>S</strong></li><li><strong>T</strong></li><li><strong>U</strong></li><li><strong>V</strong></li><li><strong>W</strong></li><li><strong>X</strong></li><li><strong>Y</strong></li><li><strong>Z</strong></li></ul>
+</section>
+<section id="pratica" class="slide" aria-labelledby="pratica-title">
+  <h2 id="pratica-title" tabindex="-1">Datilologia de nomes</h2>
+  <p>Soletre cada nome no seu ritmo. Depois, pratique com o seu nome.</p>
+  <ul class="cards"><li><strong>A · N · A</strong></li><li><strong>L · E · O</strong></li><li><strong>L · I · A</strong></li><li><strong>R · U · I</strong></li></ul>
+  <details class="extra"><summary>Desafio individual</summary><p>Escolha um nome de quatro letras, soletre sem olhar e confira a sequência depois.</p></details>
+</section>
+<section id="dupla" class="slide" aria-labelledby="dupla-title">
+<h2 id="dupla-title" tabindex="-1">Prática em dupla</h2>
+<p>Leiam cada linha de A para B. Depois, troquem os papéis e usem seus nomes.</p>
+<div class="dialog-picker" hidden><label for="dialog-choice">Escolha o diálogo</label><select id="dialog-choice"><option>1. Primeiro encontro</option><option>2. Chegada à aula</option><option>3. Encontro online</option><option>4. Conferir uma letra</option></select></div>
+<div class="dialog-head" aria-hidden="true"><span>Pessoa A</span><span>Pessoa B</span></div>
+<div class="dialog-scene"><ol class="dialog"><li><span class="speaker" aria-label="Pessoa A">A</span><div><strong>OI! BOM DIA!</strong></div></li>
+<li><span class="speaker" aria-label="Pessoa B">B</span><div><strong>BOM DIA! TUDO BEM?</strong></div></li>
+<li><span class="speaker" aria-label="Pessoa A">A</span><div><strong>TUDO BEM! NOME SEU QUAL?</strong></div></li>
+<li><span class="speaker" aria-label="Pessoa B">B</span><div><strong>MEU NOME LIA. SEU NOME QUAL?</strong></div></li>
+<li><span class="speaker" aria-label="Pessoa A">A</span><div><strong>MEU NOME RUI. NOME MEU EU SOLETRAR: R-U-I.</strong></div></li>
+<li><span class="speaker" aria-label="Pessoa B">B</span><div><strong>PRAZER! NOME MEU EU SOLETRAR: L-I-A.</strong></div></li>
+<li><span class="speaker" aria-label="Pessoa A">A</span><div><strong>PRAZER CONHECER VOCÊ! ATÉ LOGO!</strong></div></li>
+<li><span class="speaker" aria-label="Pessoa B">B</span><div><strong>ATÉ LOGO!</strong></div></li></ol></div>
+<div class="dialog-scene" hidden><ol class="dialog"><li><span class="speaker" aria-label="Pessoa A">A</span><div><strong>BOA TARDE! TUDO BEM?</strong></div></li>
+<li><span class="speaker" aria-label="Pessoa B">B</span><div><strong>BOA TARDE! TUDO BEM. NOME SEU QUAL?</strong></div></li>
+<li><span class="speaker" aria-label="Pessoa A">A</span><div><strong>MEU NOME ANA. A-N-A.</strong></div></li>
+<li><span class="speaker" aria-label="Pessoa B">B</span><div><strong>MEU NOME LEO. L-E-O.</strong></div></li>
+<li><span class="speaker" aria-label="Pessoa A">A</span><div><strong>NOME MEU VOCÊ ENTENDER?</strong></div></li>
+<li><span class="speaker" aria-label="Pessoa B">B</span><div><strong>SIM, ENTENDER. NOME MEU VOCÊ ENTENDER?</strong></div></li>
+<li><span class="speaker" aria-label="Pessoa A">A</span><div><strong>SIM! PRAZER CONHECER VOCÊ!</strong></div></li>
+<li><span class="speaker" aria-label="Pessoa B">B</span><div><strong>PRAZER!</strong></div></li></ol></div>
+<div class="dialog-scene" hidden><ol class="dialog"><li><span class="speaker" aria-label="Pessoa A">A</span><div><strong>BOA NOITE! VOCÊ ME VER?</strong></div></li>
+<li><span class="speaker" aria-label="Pessoa B">B</span><div><strong>SIM! BOA NOITE! NOME SEU QUAL?</strong></div></li>
+<li><span class="speaker" aria-label="Pessoa A">A</span><div><strong>MEU NOME EVA. E-V-A.</strong></div></li>
+<li><span class="speaker" aria-label="Pessoa B">B</span><div><strong>MEU NOME IVO. I-V-O.</strong></div></li>
+<li><span class="speaker" aria-label="Pessoa A">A</span><div><strong>NOME SEU VOCÊ REPETIR?</strong></div></li>
+<li><span class="speaker" aria-label="Pessoa B">B</span><div><strong>SIM, NOME MEU EU REPETIR: I-V-O.</strong></div></li>
+<li><span class="speaker" aria-label="Pessoa A">A</span><div><strong>ENTENDER! PRAZER! ATÉ LOGO!</strong></div></li>
+<li><span class="speaker" aria-label="Pessoa B">B</span><div><strong>PRAZER! ATÉ LOGO!</strong></div></li></ol></div>
+<div class="dialog-scene" hidden><ol class="dialog"><li><span class="speaker" aria-label="Pessoa A">A</span><div><strong>OI! TUDO BEM?</strong></div></li>
+<li><span class="speaker" aria-label="Pessoa B">B</span><div><strong>OI! TUDO BEM. NOME SEU QUAL?</strong></div></li>
+<li><span class="speaker" aria-label="Pessoa A">A</span><div><strong>MEU NOME LIA. L-I-A.</strong></div></li>
+<li><span class="speaker" aria-label="Pessoa B">B</span><div><strong>LETRA PRIMEIRA VOCÊ REPETIR?</strong></div></li>
+<li><span class="speaker" aria-label="Pessoa A">A</span><div><strong>LETRA PRIMEIRA EU REPETIR: L.</strong></div></li>
+<li><span class="speaker" aria-label="Pessoa B">B</span><div><strong>ENTENDER! MEU NOME ANA. A-N-A.</strong></div></li>
+<li><span class="speaker" aria-label="Pessoa A">A</span><div><strong>NOME SEU EU ENTENDER. PRAZER!</strong></div></li>
+<li><span class="speaker" aria-label="Pessoa B">B</span><div><strong>PRAZER! ATÉ LOGO!</strong></div></li></ol></div>
+</section>
+<section id="osv" class="slide" aria-labelledby="osv-title">
+<h2 id="osv-title" tabindex="-1">Três exemplos em OSV</h2>
+<p>Leia cada linha da esquerda para a direita.</p>
+<div class="examples"><ol class="example" aria-label="Exemplo em OSV"><li><small>Objeto</small><strong>NOME MEU</strong></li><li><small>Sujeito</small><strong>EU</strong></li><li><small>Verbo</small><strong>SOLETRAR</strong></li></ol>
+<ol class="example" aria-label="Exemplo em OSV"><li><small>Objeto</small><strong>NOME SEU</strong></li><li><small>Sujeito</small><strong>VOCÊ</strong></li><li><small>Verbo</small><strong>REPETIR?</strong></li></ol>
+<ol class="example" aria-label="Exemplo em OSV"><li><small>Objeto</small><strong>LETRA PRIMEIRA</strong></li><li><small>Sujeito</small><strong>EU</strong></li><li><small>Verbo</small><strong>REPETIR</strong></li></ol></div>
+</section>
+<section id="video" class="slide" aria-labelledby="video-title">
+  <h2 id="video-title" tabindex="-1">Videoaula de Alfabeto Manual</h2>
+  <iframe class="video" loading="lazy" title="Videoaula de Alfabeto Manual em Libras" src="https://www.youtube.com/embed/VLWGl0wuy-8?playsinline=1" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+<div id="video-preview" class="video-preview">
+  
+  <p><a href="https://guskfontes.github.io/gusklibras-curso/basico-1.html#alfabeto" target="_top">Assistir à videoaula de Alfabeto</a></p>
+</div>
+</section>
+</main>
+<script>
+const themeToggle = document.querySelector('#theme-toggle');
+const root = document.documentElement;
+const preferredTheme = window.matchMedia('(prefers-color-scheme: dark)');
+
+function darkThemeActive() {
+  return root.dataset.theme ? root.dataset.theme === 'dark' : preferredTheme.matches;
+}
+
+function syncThemeToggle() {
+  themeToggle.setAttribute('aria-pressed', String(darkThemeActive()));
+}
+
+themeToggle.addEventListener('click', () => {
+  root.dataset.theme = darkThemeActive() ? 'light' : 'dark';
+  syncThemeToggle();
+  try {
+    localStorage.setItem('gusklibras-theme', root.dataset.theme);
+  } catch {}
+});
+
+preferredTheme.addEventListener('change', syncThemeToggle);
+syncThemeToggle();
+
+const dialogChoice = document.querySelector('#dialog-choice');
+const dialogScenes = [...document.querySelectorAll('.dialog-scene')];
+dialogChoice.closest('.dialog-picker').hidden = false;
+dialogChoice.addEventListener('change', () => {
+  dialogScenes.forEach((scene, index) => {
+    scene.hidden = index !== dialogChoice.selectedIndex;
+  });
+});
+
+const slides = [...document.querySelectorAll('.slide')];
+const controls = document.querySelector('.controls');
+const previous = document.querySelector('#previous');
+const next = document.querySelector('#next');
+const position = document.querySelector('#position');
+const fullscreen = document.querySelector('#fullscreen');
+const videoDetails = document.querySelector('#video');
+const player = videoDetails.querySelector('iframe');
+let current = -1;
+
+function showSlide(index, moveFocus) {
+  if (index < 0 || index >= slides.length || index === current) return;
+  if (player && slides[current] === videoDetails) {
+    player.src = player.getAttribute('src');
+  }
+  current = index;
+  slides.forEach((slide, slideIndex) => { slide.hidden = slideIndex !== index; });
+  position.textContent = `${index + 1} / ${slides.length}`;
+  previous.disabled = index === 0;
+  next.disabled = index === slides.length - 1;
+  if (moveFocus) {
+    slides[index].querySelector('h2').focus({preventScroll:true});
+    window.scrollTo(0, 0);
+  }
+}
+
+function readAnchor(moveFocus) {
+  const target = location.hash.slice(1);
+  const index = slides.findIndex(slide => slide.id === target);
+  showSlide(Math.max(0, index), moveFocus);
+}
+
+function step(direction) {
+  const slide = slides[current + direction];
+  if (!slide) return;
+  history.replaceState(null, '', '#' + slide.id);
+  showSlide(current + direction, true);
+}
+
+controls.hidden = false;
+readAnchor(false);
+window.addEventListener('hashchange', () => readAnchor(true));
+previous.addEventListener('click', () => step(-1));
+next.addEventListener('click', () => step(1));
+document.addEventListener('keydown', event => {
+  if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey ||
+      event.target.closest('input, textarea, select, summary, [contenteditable]')) return;
+  if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+    event.preventDefault();
+    step(event.key === 'ArrowRight' ? 1 : -1);
+  }
+});
+
+if (document.fullscreenEnabled && root.requestFullscreen) {
+  fullscreen.hidden = false;
+  fullscreen.addEventListener('click', async () => {
+    try {
+      if (document.fullscreenElement) await document.exitFullscreen();
+      else await root.requestFullscreen();
+    } catch {
+      fullscreen.hidden = true;
+    }
+  });
+  document.addEventListener('fullscreenchange', () => {
+    fullscreen.textContent = document.fullscreenElement ? 'Sair da tela cheia' : 'Tela cheia';
+  });
+}
+
+</script>
+</body>
+</html>
