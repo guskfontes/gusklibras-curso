@@ -1,0 +1,132 @@
+/* GUSKLIBRAS Básico 1 — proposta de padrão visual para revisão. */
+:root{color-scheme:light;--paper:#fffefa;--canvas:#f4f3ec;--ink:#152923;--muted:#41574f;--brand:#145343;--soft:#e1eee6;--line:#ccd8cf;--accent:#dcf398;--radius:20px}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--canvas);color:var(--ink);font:1rem/1.55 system-ui,sans-serif}
+.wrap{width:min(100% - 2rem,68rem);margin-inline:auto}
+header{background:var(--brand);color:white}
+.top{display:flex;justify-content:space-between;gap:.5rem 1.5rem;flex-wrap:wrap;padding:1rem 0;font-weight:700}
+main{padding:1.5rem 0 3rem}
+h1,h2,p{margin:0}
+h1{font-size:clamp(1.8rem,4.5vw,3.5rem);line-height:1.05;letter-spacing:-.045em;overflow-wrap:anywhere}
+h2{font-size:clamp(1.5rem,3vw,2.15rem);line-height:1.15;letter-spacing:-.025em;margin-bottom:.65rem}
+p{margin-top:.55rem}
+.video{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:14px;background:#101915}
+nav{display:flex;flex-wrap:wrap;gap:.55rem;margin:1rem 0 1.5rem}
+nav a{display:inline-flex;align-items:center;min-height:44px;padding:.35rem .85rem;border:1px solid var(--line);border-radius:999px;color:var(--brand);background:var(--paper);font-weight:650;text-decoration:none}
+nav a:hover{background:var(--soft)}
+section{margin-top:1rem;padding:clamp(1rem,4vw,2rem);background:var(--paper);border:1px solid var(--line);border-radius:var(--radius)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr));gap:.7rem;margin:1rem 0 0;padding:0;list-style:none}
+.cards li{padding:.8rem 1rem;border-radius:12px;background:var(--soft)}
+small{display:block;color:var(--muted);font-size:.95rem}
+.example{display:flex;flex-wrap:wrap;gap:.55rem;list-style:none;padding:0;margin:.85rem 0}
+.example li{background:var(--soft);border-radius:12px;padding:.5rem .9rem;min-width:5rem}
+.dialog{list-style:none;padding:0;margin:1rem 0 0;display:grid;gap:.45rem}
+.dialog li{display:grid;grid-template-columns:2rem 1fr;gap:.65rem;align-items:start;padding:.55rem .65rem;border-radius:10px;background:var(--soft)}
+.dialog li:nth-child(even){background:var(--canvas)}
+.speaker{border-radius:50%;background:var(--brand);color:white;text-align:center;font-weight:750;line-height:2rem}
+fieldset{border:0;padding:0;margin:.8rem 0}
+legend{font-weight:700;margin-bottom:.5rem}
+label{display:flex;gap:.6rem;align-items:center;min-height:44px;padding:.4rem .65rem;border:1px solid var(--line);border-radius:10px;margin-bottom:.4rem;cursor:pointer}
+button{font:inherit;font-weight:750;border:0;border-radius:10px;background:var(--accent);color:var(--ink);padding:.5rem 1rem;min-height:44px;cursor:pointer}
+:focus-visible{outline:3px solid #975000;outline-offset:3px}
+#feedback{font-weight:650}
+@media(max-width:680px){.wrap{width:calc(100% - 1.25rem)}}
+
+/* Shared palette and components for the Básico 1 lessons. */
+:root{
+  --paper:#ffffff;--canvas:#edf8f6;--ink:#102e2e;--muted:#395d5c;
+  --brand:#005953;--soft:#d8f4ef;--line:#aed3ce;--accent:#00c7b1;
+  --header:#003e3b;--button-ink:#082e2a;--focus:#a24500;
+}
+@media(prefers-color-scheme:dark){
+  :root:not([data-theme]){
+    color-scheme:dark;
+    --paper:#142827;--canvas:#091918;--ink:#e8fbf8;--muted:#b1d2cf;
+    --brand:#86f2e1;--soft:#1c3735;--line:#456663;--accent:#36d9c3;
+    --header:#102b28;--button-ink:#082e2a;--focus:#ffbf72;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --paper:#142827;--canvas:#091918;--ink:#e8fbf8;--muted:#b1d2cf;
+  --brand:#86f2e1;--soft:#1c3735;--line:#456663;--accent:#36d9c3;
+  --header:#102b28;--button-ink:#082e2a;--focus:#ffbf72;
+}
+header{background:linear-gradient(110deg,var(--header),#006d64);border-bottom:3px solid var(--accent)}
+.top{align-items:center}
+.top-tools{display:flex;gap:.65rem 1rem;align-items:center;flex-wrap:wrap}
+.theme-toggle{color:white;background:#003e3b;border:1px solid #68e4d3}
+.speaker{background:#006058;color:white}
+#quiz button{color:var(--button-ink)}
+:focus-visible{outline-color:var(--focus)}
+@media(prefers-reduced-motion:no-preference){
+  nav a,button,.cards li{transition:background-color .2s ease,transform .2s ease}
+  button:active,nav a:active{transform:scale(.98)}
+  @media(hover:hover){
+    .cards li:hover{transform:translateY(-3px)}
+    button:hover,nav a:hover{transform:translateY(-2px)}
+  }
+  @keyframes lesson-enter{
+    from{opacity:0;transform:translateY(9px)}
+    to{opacity:1;transform:translateY(0)}
+  }
+}
+
+[hidden]{display:none!important}
+.slide-heading,.controls{display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap}
+.controls{margin:1rem 0;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:.45rem}
+.controls button,#fullscreen{color:var(--button-ink)}
+.controls button:disabled{opacity:.55;cursor:default}
+#position{font-variant-numeric:tabular-nums;font-weight:700}
+.slide{border-top:4px solid var(--accent)}
+.slide h2{font-size:clamp(1.65rem,4vw,3.1rem)}
+.cards strong,.example strong{font-size:clamp(1.12rem,2.2vw,1.65rem)}
+.dialog strong{font-size:clamp(1rem,2vw,1.32rem)}
+.dialog li:nth-child(even) .speaker{background:var(--accent);color:var(--button-ink)}
+.dialog li{padding:.5rem .7rem}
+.extra{margin-top:1rem;border-top:1px solid var(--line);padding-top:.65rem}
+.extra summary{display:list-item;min-height:44px;cursor:pointer;color:var(--brand);font-weight:750}
+.extra .video{max-width:56rem;margin:0 auto}
+@media(prefers-reduced-motion:no-preference){
+  .slide:not([hidden]){animation:lesson-enter .34s ease-out}
+}
+
+.cover{position:relative;isolation:isolate;overflow:hidden;display:grid;align-items:center;min-height:clamp(18rem,48vh,34rem);background:#043e3b;color:#fff}
+.cover-art{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.cover-art::before,.cover-art::after{content:"";position:absolute;inset:-45%;background:radial-gradient(ellipse at 70% 45%,#008b7b 0%,transparent 47%);transform:translateX(5%)}
+.cover-art::after{background:repeating-linear-gradient(125deg,transparent 0 36px,#75f5df16 37px 38px,transparent 39px 70px)}
+.cover-content{max-width:42rem}
+.cover-number{font-weight:750;color:#abf6e9;margin:0 0 .65rem}
+.cover h2{font-size:clamp(2.1rem,8vw,6rem);overflow-wrap:anywhere}
+.examples{display:grid;gap:.5rem;margin-block:1rem}
+.examples .example{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0;gap:.35rem}
+.examples .example li{min-width:0;padding:.45rem clamp(.25rem,2vw,.9rem);overflow-wrap:anywhere}
+.examples .example strong{font-size:clamp(.8rem,2.25vw,1.45rem)}
+.dialog-head,.dialog{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.45rem}
+.dialog-head{margin-top:1rem;font-weight:750;color:var(--brand)}
+.dialog{margin-top:.45rem}
+.dialog li{min-width:0;overflow-wrap:anywhere}
+@media(max-width:480px){
+  .dialog li{display:block;padding:.5rem}
+  .speaker{display:inline-block;width:1.55rem;line-height:1.55rem;margin-bottom:.3rem}
+}
+@media(prefers-reduced-motion:no-preference){
+  .cover-art::before{animation:banner-drift 48s ease-in-out infinite alternate}
+  .cover-art::after{animation:banner-lines 60s linear infinite}
+  @keyframes banner-drift{from{transform:translate(-8%,4%) scale(1)}to{transform:translate(8%,-4%) scale(1.18)}}
+  @keyframes banner-lines{from{transform:translateX(0)}to{transform:translateX(85.5px)}}
+}
+
+.brand-name small{color:#c6f6ef}
+header{background-size:220% 100%}
+.dialog,.examples{line-height:1.5;row-gap:1.5rem}
+.dialog-head,.dialog{column-gap:clamp(.65rem,2.5vw,1.5rem)}
+.examples .example{column-gap:clamp(.5rem,2vw,1.5rem)}
+.dialog-picker{margin-top:1rem}
+.dialog-picker label{display:block;min-height:0;padding:0;border:0;font-weight:700}
+.dialog-picker select{font:inherit;min-height:44px;max-width:100%;padding:.4rem .65rem;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink)}
+#video .video{max-width:56rem;margin:1rem auto 0}
+@media(prefers-reduced-motion:no-preference){
+  header{animation:header-drift 36s ease-in-out infinite alternate}
+  @keyframes header-drift{from{background-position:0% 50%}to{background-position:100% 50%}}
+}
