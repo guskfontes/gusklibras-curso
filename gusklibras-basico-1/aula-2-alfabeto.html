@@ -17,6 +17,10 @@ try {
 .alphabet{grid-template-columns:repeat(auto-fit,minmax(3.2rem,1fr))}.alphabet li{text-align:center;padding:.65rem .2rem}
 #video a{display:inline-flex;padding:.55rem 1rem;border:1px solid var(--line);border-radius:10px;color:var(--brand);font-weight:700}
 .video-preview{margin-top:1rem;padding:1rem 1.25rem;background:var(--soft);border-radius:14px}.video-preview p:first-child{margin-top:0}.video-preview a{display:inline-flex;align-items:center;min-height:44px}
+@media(max-width:36rem){
+  #video{padding-inline:.75rem}
+  #video .video{min-height:200px}
+}
 </style>
 </head>
 <body>
@@ -94,7 +98,7 @@ try {
 </section>
 <section id="video" class="slide" aria-labelledby="video-title">
   <h2 id="video-title" tabindex="-1">Videoaula de Alfabeto Manual</h2>
-  <iframe class="video" loading="lazy" title="Videoaula de Alfabeto Manual em Libras" src="https://www.youtube.com/embed/VLWGl0wuy-8?playsinline=1" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+  <iframe class="video" title="Videoaula de Alfabeto Manual em Libras" data-src="https://www.youtube.com/embed/VLWGl0wuy-8?playsinline=1" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
 <div id="video-preview" class="video-preview">
   
   <p><a href="https://guskfontes.github.io/gusklibras-curso/basico-1.html#alfabeto" target="_top">Assistir à videoaula de Alfabeto</a></p>
@@ -142,15 +146,23 @@ const position = document.querySelector('#position');
 const fullscreen = document.querySelector('#fullscreen');
 const videoDetails = document.querySelector('#video');
 const player = videoDetails.querySelector('iframe');
+const mobileLayout = window.matchMedia('(max-width: 36rem)');
+
+function loadVideo() {
+  const embedUrl = new URL(player.dataset.src);
+  if (mobileLayout.matches) embedUrl.hostname = 'www.youtube-nocookie.com';
+  player.src = embedUrl.href;
+}
 let current = -1;
 
 function showSlide(index, moveFocus) {
   if (index < 0 || index >= slides.length || index === current) return;
   if (player && slides[current] === videoDetails) {
-    player.src = player.getAttribute('src');
+    player.removeAttribute('src');
   }
   current = index;
   slides.forEach((slide, slideIndex) => { slide.hidden = slideIndex !== index; });
+  if (slides[index] === videoDetails) loadVideo();
   position.textContent = `${index + 1} / ${slides.length}`;
   previous.disabled = index === 0;
   next.disabled = index === slides.length - 1;
