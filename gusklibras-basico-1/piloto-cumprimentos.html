@@ -106,24 +106,67 @@ header{background:linear-gradient(110deg,var(--header),#006d64);border-bottom:3p
 @media(prefers-reduced-motion:no-preference){
   .slide:not([hidden]){animation:lesson-enter .34s ease-out}
 }
+
+.cover{position:relative;isolation:isolate;overflow:hidden;display:grid;align-items:center;min-height:clamp(18rem,48vh,34rem);background:#043e3b;color:#fff}
+.cover-art{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.cover-art::before,.cover-art::after{content:"";position:absolute;inset:-45%;background:radial-gradient(ellipse at 70% 45%,#008b7b 0%,transparent 47%);transform:translateX(5%)}
+.cover-art::after{background:repeating-linear-gradient(125deg,transparent 0 36px,#75f5df16 37px 38px,transparent 39px 70px)}
+.cover-content{max-width:42rem}
+.cover-number{font-weight:750;color:#abf6e9;margin:0 0 .65rem}
+.cover h2{font-size:clamp(2.1rem,8vw,6rem);overflow-wrap:anywhere}
+.motion-button{margin-top:1.2rem;background:#063b38;color:white;border:1px solid #86ebdb}
+.examples{display:grid;gap:.5rem;margin-block:1rem}
+.examples .example{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0;gap:.35rem}
+.examples .example li{min-width:0;padding:.45rem clamp(.25rem,2vw,.9rem);overflow-wrap:anywhere}
+.examples .example strong{font-size:clamp(.8rem,2.25vw,1.45rem)}
+.dialog-head,.dialog{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.45rem}
+.dialog-head{margin-top:1rem;font-weight:750;color:var(--brand)}
+.dialog{margin-top:.45rem}
+.dialog li{min-width:0;overflow-wrap:anywhere}
+@media(max-width:480px){
+  .dialog li{display:block;padding:.5rem}
+  .speaker{display:inline-block;width:1.55rem;line-height:1.55rem;margin-bottom:.3rem}
+}
+@media(prefers-reduced-motion:no-preference){
+  .cover-art::before{animation:banner-drift 12s ease-in-out infinite alternate}
+  .cover-art::after{animation:banner-lines 18s linear infinite}
+  .cover[data-paused] .cover-art::before,.cover[data-paused] .cover-art::after{animation-play-state:paused}
+  @keyframes banner-drift{from{transform:translate(-8%,4%) scale(1)}to{transform:translate(8%,-4%) scale(1.18)}}
+  @keyframes banner-lines{from{transform:translateX(0)}to{transform:translateX(85.5px)}}
+}
+@media(prefers-reduced-motion:reduce){.motion-button{display:none}}
 </style>
 </head>
 <body>
 <header><div class="wrap top"><span>GUSKLIBRAS</span><div class="top-tools"><span>Básico 1</span><button class="theme-toggle" type="button" id="theme-toggle" aria-pressed="false">Modo escuro</button></div></div></header>
 <main class="wrap">
-<div class="slide-heading"><h1>Cumprimentos</h1><button type="button" id="fullscreen" hidden>Tela cheia</button></div>
+<div class="slide-heading"><h1>Cumprimento</h1><button type="button" id="fullscreen" hidden>Tela cheia</button></div>
 <nav class="controls" aria-label="Controles da apresentação" hidden>
   <button type="button" id="previous">Anterior</button>
   <span id="position" aria-live="polite"></span>
   <button type="button" id="next">Próximo</button>
 </nav>
+<section id="abertura" class="slide cover" aria-labelledby="abertura-title">
+  <div class="cover-art" aria-hidden="true"></div>
+  <div class="cover-content">
+    <p class="cover-number">Aula 1</p>
+    <h2 id="abertura-title" tabindex="-1">Cumprimento</h2>
+    <p>Inicie uma conversa, apresente-se e despeça-se em Libras.</p>
+    <button type="button" id="motion" class="motion-button" hidden>Pausar animação</button>
+  </div>
+</section>
 <section id="sinais" class="slide" aria-labelledby="sinais-title"><h2 id="sinais-title" tabindex="-1">Palavras e sinais</h2><p>Observe a sinalização e pratique os seis sinais.</p><ul class="cards"><li><strong>OI</strong><small>Inicie o encontro.</small></li>
 <li><strong>BOM DIA</strong><small>Cumprimente de manhã.</small></li>
 <li><strong>TUDO BEM?</strong><small>Pergunte como a pessoa está.</small></li>
 <li><strong>NOME</strong><small>Apresente-se à dupla.</small></li>
 <li><strong>PRAZER</strong><small>Use ao conhecer alguém.</small></li>
 <li><strong>ATÉ LOGO</strong><small>Encerre o encontro.</small></li></ul><details class="extra" id="video"><summary>Assistir à videoaula</summary><iframe class="video" title="Videoaula de Libras sobre cumprimentos" src="https://www.youtube.com/embed/YklQ0x4n8Xs?playsinline=1" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></details></section>
-<section id="osv" class="slide" aria-labelledby="osv-title"><h2 id="osv-title" tabindex="-1">Frase em OSV</h2><p>Use a ordem objeto, sujeito e verbo para falar sobre o que você estuda.</p><ol class="example"><li><small>Objeto</small><strong>LIBRAS</strong></li><li><small>Sujeito</small><strong>EU</strong></li><li><small>Verbo</small><strong>ESTUDAR</strong></li></ol><p>Em português, “Eu estudo Libras”.</p><details class="extra" id="pratica"><summary>Exercício de OSV</summary>
+<section id="osv" class="slide" aria-labelledby="osv-title"><h2 id="osv-title" tabindex="-1">Frases em OSV</h2><p>Leia cada linha da esquerda para a direita.</p>
+<div class="examples"><ol class="example" aria-label="Exemplo em OSV"><li><small>Objeto</small><strong>LIBRAS</strong></li><li><small>Sujeito</small><strong>EU</strong></li><li><small>Verbo</small><strong>ESTUDAR</strong></li></ol>
+<ol class="example" aria-label="Exemplo em OSV"><li><small>Objeto</small><strong>PORTUGUÊS</strong></li><li><small>Sujeito</small><strong>VOCÊ</strong></li><li><small>Verbo</small><strong>ESTUDAR?</strong></li></ol>
+<ol class="example" aria-label="Exemplo em OSV"><li><small>Objeto</small><strong>LIVRO</strong></li><li><small>Sujeito</small><strong>EU</strong></li><li><small>Verbo</small><strong>LER</strong></li></ol>
+<ol class="example" aria-label="Exemplo em OSV"><li><small>Objeto</small><strong>VÍDEO</strong></li><li><small>Sujeito</small><strong>VOCÊ</strong></li><li><small>Verbo</small><strong>ASSISTIR?</strong></li></ol></div>
+<details class="extra" id="pratica"><summary>Exercício de OSV</summary>
 <form id="quiz">
 <fieldset><legend>Qual sequência está em OSV?</legend>
 <label><input name="ordem" type="radio" value="svo" required> EU ESTUDAR LIBRAS</label>
@@ -131,7 +174,7 @@ header{background:linear-gradient(110deg,var(--header),#006d64);border-bottom:3p
 <label><input name="ordem" type="radio" value="vso" required> ESTUDAR EU LIBRAS</label></fieldset>
 <button type="submit">Conferir resposta</button><p id="feedback" role="status"></p>
 </form></details></section>
-<section id="dupla" class="slide" aria-labelledby="dupla-title"><h2 id="dupla-title" tabindex="-1">Diálogo em dupla</h2><p>Façam um primeiro encontro em Libras. Depois, troquem os papéis e usem seus próprios nomes.</p><ol class="dialog"><li><span class="speaker" aria-label="Pessoa A">A</span><div><strong>OI! BOM DIA!</strong></div></li>
+<section id="dupla" class="slide" aria-labelledby="dupla-title"><h2 id="dupla-title" tabindex="-1">Diálogo em dupla</h2><p>Façam um primeiro encontro em Libras. Depois, troquem os papéis e usem seus próprios nomes.</p><div class="dialog-head" aria-hidden="true"><span>Pessoa A</span><span>Pessoa B</span></div><ol class="dialog"><li><span class="speaker" aria-label="Pessoa A">A</span><div><strong>OI! BOM DIA!</strong></div></li>
 <li><span class="speaker" aria-label="Pessoa B">B</span><div><strong>BOM DIA! TUDO BEM?</strong></div></li>
 <li><span class="speaker" aria-label="Pessoa A">A</span><div><strong>TUDO BEM! NOME SEU QUAL?</strong></div></li>
 <li><span class="speaker" aria-label="Pessoa B">B</span><div><strong>MEU NOME LIA. SEU NOME QUAL?</strong></div></li>
@@ -177,7 +220,7 @@ let current = -1;
 
 function showSlide(index, moveFocus) {
   if (index < 0 || index >= slides.length || index === current) return;
-  if (current === 0 && videoDetails.open) {
+  if (slides[current]?.contains(videoDetails) && videoDetails.open) {
     videoDetails.open = false;
     player.src = player.getAttribute('src');
   }
@@ -196,7 +239,7 @@ function readAnchor(moveFocus) {
   const target = location.hash.slice(1);
   const index = slides.findIndex(slide => slide.id === target);
   if (target === 'pratica') {
-    showSlide(1, moveFocus);
+    showSlide(slides.findIndex(slide => slide.id === 'osv'), moveFocus);
     document.querySelector('#pratica').open = true;
   } else {
     showSlide(Math.max(0, index), moveFocus);
@@ -209,6 +252,14 @@ function step(direction) {
   history.replaceState(null, '', '#' + slide.id);
   showSlide(current + direction, true);
 }
+
+const motion = document.querySelector('#motion');
+const cover = document.querySelector('#abertura');
+motion.hidden = false;
+motion.addEventListener('click', () => {
+  const paused = cover.toggleAttribute('data-paused');
+  motion.textContent = paused ? 'Retomar animação' : 'Pausar animação';
+});
 
 controls.hidden = false;
 readAnchor(false);
