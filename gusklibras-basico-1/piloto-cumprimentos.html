@@ -87,39 +87,59 @@ header{background:linear-gradient(110deg,var(--header),#006d64);border-bottom:3p
     to{opacity:1;transform:translateY(0)}
   }
 }
+
+[hidden]{display:none!important}
+.slide-heading,.controls{display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap}
+.controls{margin:1rem 0;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:.45rem}
+.controls button,#fullscreen{color:var(--button-ink)}
+.controls button:disabled{opacity:.55;cursor:default}
+#position{font-variant-numeric:tabular-nums;font-weight:700}
+.slide{border-top:4px solid var(--accent)}
+.slide h2{font-size:clamp(1.65rem,4vw,3.1rem)}
+.cards strong,.example strong{font-size:clamp(1.12rem,2.2vw,1.65rem)}
+.dialog strong{font-size:clamp(1rem,2vw,1.32rem)}
+.dialog li:nth-child(even) .speaker{background:var(--accent);color:var(--button-ink)}
+.dialog li{padding:.5rem .7rem}
+.extra{margin-top:1rem;border-top:1px solid var(--line);padding-top:.65rem}
+.extra summary{display:list-item;min-height:44px;cursor:pointer;color:var(--brand);font-weight:750}
+.extra .video{max-width:56rem;margin:0 auto}
+@media(prefers-reduced-motion:no-preference){
+  .slide:not([hidden]){animation:lesson-enter .34s ease-out}
+}
 </style>
 </head>
 <body>
 <header><div class="wrap top"><span>GUSKLIBRAS</span><div class="top-tools"><span>Básico 1</span><button class="theme-toggle" type="button" id="theme-toggle" aria-pressed="false">Modo escuro</button></div></div></header>
 <main class="wrap">
-<div class="hero">
-<div><h1>Cumprimentos</h1><p class="lead">Inicie uma conversa, apresente-se e despeça-se em Libras.</p></div>
-<iframe class="video" title="Videoaula de Libras sobre cumprimentos" src="https://www.youtube.com/embed/YklQ0x4n8Xs?playsinline=1" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
-</div>
-<nav aria-label="Nesta aula"><a href="#sinais">Palavras e sinais</a><a href="#osv">Frase em OSV</a><a href="#dupla">Diálogo</a><a href="#pratica">Praticar</a></nav>
-<section id="sinais"><h2>Palavras e sinais</h2><p>Use a videoaula para observar a sinalização e treinar as expressões.</p><ul class="cards"><li><strong>OI</strong><small>Inicie o encontro.</small></li>
+<div class="slide-heading"><h1>Cumprimentos</h1><button type="button" id="fullscreen" hidden>Tela cheia</button></div>
+<nav class="controls" aria-label="Controles da apresentação" hidden>
+  <button type="button" id="previous">Anterior</button>
+  <span id="position" aria-live="polite"></span>
+  <button type="button" id="next">Próximo</button>
+</nav>
+<section id="sinais" class="slide" aria-labelledby="sinais-title"><h2 id="sinais-title" tabindex="-1">Palavras e sinais</h2><p>Observe a sinalização e pratique os seis sinais.</p><ul class="cards"><li><strong>OI</strong><small>Inicie o encontro.</small></li>
 <li><strong>BOM DIA</strong><small>Cumprimente de manhã.</small></li>
 <li><strong>TUDO BEM?</strong><small>Pergunte como a pessoa está.</small></li>
 <li><strong>NOME</strong><small>Apresente-se à dupla.</small></li>
 <li><strong>PRAZER</strong><small>Use ao conhecer alguém.</small></li>
-<li><strong>ATÉ LOGO</strong><small>Encerre o encontro.</small></li></ul></section>
-<section id="osv"><h2>Frase em OSV</h2><p>Use a ordem objeto, sujeito e verbo para falar sobre o que você estuda.</p><ol class="example"><li><small>Objeto</small><strong>LIBRAS</strong></li><li><small>Sujeito</small><strong>EU</strong></li><li><small>Verbo</small><strong>ESTUDAR</strong></li></ol><p>Em português, “Eu estudo Libras”.</p></section>
-<section id="dupla"><h2>Diálogo em dupla</h2><p>Façam um primeiro encontro em Libras. Depois, troquem os papéis e usem seus próprios nomes.</p><ol class="dialog"><li><span class="speaker" aria-label="Pessoa A">A</span><div><strong>OI! BOM DIA!</strong><small>Oi! Bom dia!</small></div></li>
-<li><span class="speaker" aria-label="Pessoa B">B</span><div><strong>BOM DIA! TUDO BEM?</strong><small>Bom dia! Tudo bem?</small></div></li>
-<li><span class="speaker" aria-label="Pessoa A">A</span><div><strong>TUDO BEM! NOME SEU QUAL?</strong><small>Tudo bem! Qual é o seu nome?</small></div></li>
-<li><span class="speaker" aria-label="Pessoa B">B</span><div><strong>MEU NOME LIA. SEU NOME QUAL?</strong><small>Meu nome é Lia. Qual é o seu nome?</small></div></li>
-<li><span class="speaker" aria-label="Pessoa A">A</span><div><strong>MEU NOME RUI. PRAZER!</strong><small>Meu nome é Rui. Prazer!</small></div></li>
-<li><span class="speaker" aria-label="Pessoa B">B</span><div><strong>PRAZER! LIBRAS VOCÊ ESTUDAR?</strong><small>Prazer! Você estuda Libras?</small></div></li>
-<li><span class="speaker" aria-label="Pessoa A">A</span><div><strong>LIBRAS EU ESTUDAR. ATÉ LOGO!</strong><small>Eu estudo Libras. Até logo!</small></div></li>
-<li><span class="speaker" aria-label="Pessoa B">B</span><div><strong>ATÉ LOGO!</strong><small>Até logo!</small></div></li></ol></section>
-<section id="pratica"><h2>Praticar</h2>
+<li><strong>ATÉ LOGO</strong><small>Encerre o encontro.</small></li></ul><details class="extra" id="video"><summary>Assistir à videoaula</summary><iframe class="video" title="Videoaula de Libras sobre cumprimentos" src="https://www.youtube.com/embed/YklQ0x4n8Xs?playsinline=1" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></details></section>
+<section id="osv" class="slide" aria-labelledby="osv-title"><h2 id="osv-title" tabindex="-1">Frase em OSV</h2><p>Use a ordem objeto, sujeito e verbo para falar sobre o que você estuda.</p><ol class="example"><li><small>Objeto</small><strong>LIBRAS</strong></li><li><small>Sujeito</small><strong>EU</strong></li><li><small>Verbo</small><strong>ESTUDAR</strong></li></ol><p>Em português, “Eu estudo Libras”.</p><details class="extra" id="pratica"><summary>Exercício de OSV</summary>
 <form id="quiz">
 <fieldset><legend>Qual sequência está em OSV?</legend>
 <label><input name="ordem" type="radio" value="svo" required> EU ESTUDAR LIBRAS</label>
 <label><input name="ordem" type="radio" value="osv" required> LIBRAS EU ESTUDAR</label>
 <label><input name="ordem" type="radio" value="vso" required> ESTUDAR EU LIBRAS</label></fieldset>
 <button type="submit">Conferir resposta</button><p id="feedback" role="status"></p>
-</form></section>
+</form></details></section>
+<section id="dupla" class="slide" aria-labelledby="dupla-title"><h2 id="dupla-title" tabindex="-1">Diálogo em dupla</h2><p>Façam um primeiro encontro em Libras. Depois, troquem os papéis e usem seus próprios nomes.</p><ol class="dialog"><li><span class="speaker" aria-label="Pessoa A">A</span><div><strong>OI! BOM DIA!</strong></div></li>
+<li><span class="speaker" aria-label="Pessoa B">B</span><div><strong>BOM DIA! TUDO BEM?</strong></div></li>
+<li><span class="speaker" aria-label="Pessoa A">A</span><div><strong>TUDO BEM! NOME SEU QUAL?</strong></div></li>
+<li><span class="speaker" aria-label="Pessoa B">B</span><div><strong>MEU NOME LIA. SEU NOME QUAL?</strong></div></li>
+<li><span class="speaker" aria-label="Pessoa A">A</span><div><strong>MEU NOME RUI. PRAZER!</strong></div></li>
+<li><span class="speaker" aria-label="Pessoa B">B</span><div><strong>PRAZER! LIBRAS VOCÊ ESTUDAR?</strong></div></li>
+<li><span class="speaker" aria-label="Pessoa A">A</span><div><strong>LIBRAS EU ESTUDAR. ATÉ LOGO!</strong></div></li>
+<li><span class="speaker" aria-label="Pessoa B">B</span><div><strong>ATÉ LOGO!</strong></div></li></ol></section>
+
 </main>
 <script>
 const themeToggle = document.querySelector('#theme-toggle');
@@ -144,6 +164,80 @@ themeToggle.addEventListener('click', () => {
 
 preferredTheme.addEventListener('change', syncThemeToggle);
 syncThemeToggle();
+
+const slides = [...document.querySelectorAll('.slide')];
+const controls = document.querySelector('.controls');
+const previous = document.querySelector('#previous');
+const next = document.querySelector('#next');
+const position = document.querySelector('#position');
+const fullscreen = document.querySelector('#fullscreen');
+const videoDetails = document.querySelector('#video');
+const player = videoDetails.querySelector('iframe');
+let current = -1;
+
+function showSlide(index, moveFocus) {
+  if (index < 0 || index >= slides.length || index === current) return;
+  if (current === 0 && videoDetails.open) {
+    videoDetails.open = false;
+    player.src = player.getAttribute('src');
+  }
+  current = index;
+  slides.forEach((slide, slideIndex) => { slide.hidden = slideIndex !== index; });
+  position.textContent = `${index + 1} / ${slides.length}`;
+  previous.disabled = index === 0;
+  next.disabled = index === slides.length - 1;
+  if (moveFocus) {
+    slides[index].querySelector('h2').focus({preventScroll:true});
+    window.scrollTo(0, 0);
+  }
+}
+
+function readAnchor(moveFocus) {
+  const target = location.hash.slice(1);
+  const index = slides.findIndex(slide => slide.id === target);
+  if (target === 'pratica') {
+    showSlide(1, moveFocus);
+    document.querySelector('#pratica').open = true;
+  } else {
+    showSlide(Math.max(0, index), moveFocus);
+  }
+}
+
+function step(direction) {
+  const slide = slides[current + direction];
+  if (!slide) return;
+  history.replaceState(null, '', '#' + slide.id);
+  showSlide(current + direction, true);
+}
+
+controls.hidden = false;
+readAnchor(false);
+window.addEventListener('hashchange', () => readAnchor(true));
+previous.addEventListener('click', () => step(-1));
+next.addEventListener('click', () => step(1));
+document.addEventListener('keydown', event => {
+  if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey ||
+      event.target.closest('input, textarea, select, summary, [contenteditable]')) return;
+  if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+    event.preventDefault();
+    step(event.key === 'ArrowRight' ? 1 : -1);
+  }
+});
+
+if (document.fullscreenEnabled && root.requestFullscreen) {
+  fullscreen.hidden = false;
+  fullscreen.addEventListener('click', async () => {
+    try {
+      if (document.fullscreenElement) await document.exitFullscreen();
+      else await root.requestFullscreen();
+    } catch {
+      fullscreen.hidden = true;
+    }
+  });
+  document.addEventListener('fullscreenchange', () => {
+    fullscreen.textContent = document.fullscreenElement ? 'Sair da tela cheia' : 'Tela cheia';
+  });
+}
 
 const quiz = document.querySelector('#quiz');
 const feedback = document.querySelector('#feedback');
