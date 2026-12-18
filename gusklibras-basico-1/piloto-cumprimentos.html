@@ -114,7 +114,6 @@ header{background:linear-gradient(110deg,var(--header),#006d64);border-bottom:3p
 .cover-content{max-width:42rem}
 .cover-number{font-weight:750;color:#abf6e9;margin:0 0 .65rem}
 .cover h2{font-size:clamp(2.1rem,8vw,6rem);overflow-wrap:anywhere}
-.motion-button{margin-top:1.2rem;background:#063b38;color:white;border:1px solid #86ebdb}
 .examples{display:grid;gap:.5rem;margin-block:1rem}
 .examples .example{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0;gap:.35rem}
 .examples .example li{min-width:0;padding:.45rem clamp(.25rem,2vw,.9rem);overflow-wrap:anywhere}
@@ -128,17 +127,29 @@ header{background:linear-gradient(110deg,var(--header),#006d64);border-bottom:3p
   .speaker{display:inline-block;width:1.55rem;line-height:1.55rem;margin-bottom:.3rem}
 }
 @media(prefers-reduced-motion:no-preference){
-  .cover-art::before{animation:banner-drift 12s ease-in-out infinite alternate}
-  .cover-art::after{animation:banner-lines 18s linear infinite}
-  .cover[data-paused] .cover-art::before,.cover[data-paused] .cover-art::after{animation-play-state:paused}
+  .cover-art::before{animation:banner-drift 48s ease-in-out infinite alternate}
+  .cover-art::after{animation:banner-lines 60s linear infinite}
   @keyframes banner-drift{from{transform:translate(-8%,4%) scale(1)}to{transform:translate(8%,-4%) scale(1.18)}}
   @keyframes banner-lines{from{transform:translateX(0)}to{transform:translateX(85.5px)}}
 }
-@media(prefers-reduced-motion:reduce){.motion-button{display:none}}
+
+.brand-name small{color:#c6f6ef}
+header{background-size:220% 100%}
+.dialog,.examples{line-height:1.5;row-gap:1.5rem}
+.dialog-head,.dialog{column-gap:clamp(.65rem,2.5vw,1.5rem)}
+.examples .example{column-gap:clamp(.5rem,2vw,1.5rem)}
+.dialog-picker{margin-top:1rem}
+.dialog-picker label{display:block;min-height:0;padding:0;border:0;font-weight:700}
+.dialog-picker select{font:inherit;min-height:44px;max-width:100%;padding:.4rem .65rem;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink)}
+#video .video{max-width:56rem;margin:1rem auto 0}
+@media(prefers-reduced-motion:no-preference){
+  header{animation:header-drift 36s ease-in-out infinite alternate}
+  @keyframes header-drift{from{background-position:0% 50%}to{background-position:100% 50%}}
+}
 </style>
 </head>
 <body>
-<header><div class="wrap top"><span>GUSKLIBRAS</span><div class="top-tools"><span>Básico 1</span><button class="theme-toggle" type="button" id="theme-toggle" aria-pressed="false">Modo escuro</button></div></div></header>
+<header><div class="wrap top"><div class="brand-name"><span>GUSKLIBRAS</span><small>Prof: Gustavo Fontes</small></div><div class="top-tools"><span>Básico 1</span><button class="theme-toggle" type="button" id="theme-toggle" aria-pressed="false">Modo escuro</button></div></div></header>
 <main class="wrap">
 <div class="slide-heading"><h1>Cumprimento</h1><button type="button" id="fullscreen" hidden>Tela cheia</button></div>
 <nav class="controls" aria-label="Controles da apresentação" hidden>
@@ -152,15 +163,16 @@ header{background:linear-gradient(110deg,var(--header),#006d64);border-bottom:3p
     <p class="cover-number">Aula 1</p>
     <h2 id="abertura-title" tabindex="-1">Cumprimento</h2>
     <p>Inicie uma conversa, apresente-se e despeça-se em Libras.</p>
-    <button type="button" id="motion" class="motion-button" hidden>Pausar animação</button>
   </div>
 </section>
-<section id="sinais" class="slide" aria-labelledby="sinais-title"><h2 id="sinais-title" tabindex="-1">Palavras e sinais</h2><p>Observe a sinalização e pratique os seis sinais.</p><ul class="cards"><li><strong>OI</strong><small>Inicie o encontro.</small></li>
+<section id="sinais" class="slide" aria-labelledby="sinais-title"><h2 id="sinais-title" tabindex="-1">Palavras e sinais</h2><p>Pratique os oito cumprimentos e expressões.</p><ul class="cards"><li><strong>OI</strong><small>Inicie o encontro.</small></li>
 <li><strong>BOM DIA</strong><small>Cumprimente de manhã.</small></li>
 <li><strong>TUDO BEM?</strong><small>Pergunte como a pessoa está.</small></li>
-<li><strong>NOME</strong><small>Apresente-se à dupla.</small></li>
+<li><strong>BOA TARDE</strong><small>Cumprimente à tarde.</small></li>
+<li><strong>BOA NOITE</strong><small>Cumprimente à noite.</small></li>
 <li><strong>PRAZER</strong><small>Use ao conhecer alguém.</small></li>
-<li><strong>ATÉ LOGO</strong><small>Encerre o encontro.</small></li></ul><details class="extra" id="video"><summary>Assistir à videoaula</summary><iframe class="video" title="Videoaula de Libras sobre cumprimentos" src="https://www.youtube.com/embed/YklQ0x4n8Xs?playsinline=1" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></details></section>
+<li><strong>PRAZER EM TE CONHECER</strong><small>Use na primeira apresentação.</small></li>
+<li><strong>ATÉ LOGO</strong><small>Encerre o encontro.</small></li></ul></section>
 <section id="osv" class="slide" aria-labelledby="osv-title"><h2 id="osv-title" tabindex="-1">Frases em OSV</h2><p>Leia cada linha da esquerda para a direita.</p>
 <div class="examples"><ol class="example" aria-label="Exemplo em OSV"><li><small>Objeto</small><strong>LIBRAS</strong></li><li><small>Sujeito</small><strong>EU</strong></li><li><small>Verbo</small><strong>ESTUDAR</strong></li></ol>
 <ol class="example" aria-label="Exemplo em OSV"><li><small>Objeto</small><strong>PORTUGUÊS</strong></li><li><small>Sujeito</small><strong>VOCÊ</strong></li><li><small>Verbo</small><strong>ESTUDAR?</strong></li></ol>
@@ -174,15 +186,48 @@ header{background:linear-gradient(110deg,var(--header),#006d64);border-bottom:3p
 <label><input name="ordem" type="radio" value="vso" required> ESTUDAR EU LIBRAS</label></fieldset>
 <button type="submit">Conferir resposta</button><p id="feedback" role="status"></p>
 </form></details></section>
-<section id="dupla" class="slide" aria-labelledby="dupla-title"><h2 id="dupla-title" tabindex="-1">Diálogo em dupla</h2><p>Façam um primeiro encontro em Libras. Depois, troquem os papéis e usem seus próprios nomes.</p><div class="dialog-head" aria-hidden="true"><span>Pessoa A</span><span>Pessoa B</span></div><ol class="dialog"><li><span class="speaker" aria-label="Pessoa A">A</span><div><strong>OI! BOM DIA!</strong></div></li>
+<section id="dupla" class="slide" aria-labelledby="dupla-title"><h2 id="dupla-title" tabindex="-1">Diálogo em dupla</h2><p>Escolham uma situação. Leiam cada linha de A para B e depois troquem os papéis.</p><div class="dialog-picker" hidden><label for="dialog-choice">Escolha o diálogo</label><select id="dialog-choice"><option value="0">1. Primeiro encontro</option><option value="1">2. Chegada à escola</option><option value="2">3. Encontro à noite</option><option value="3">4. Primeiro encontro online</option><option value="4">5. Reencontro de manhã</option></select></div><div class="dialog-head" aria-hidden="true"><span>Pessoa A</span><span>Pessoa B</span></div><div class="dialog-scene"><ol class="dialog"><li><span class="speaker" aria-label="Pessoa A">A</span><div><strong>OI! BOM DIA!</strong></div></li>
 <li><span class="speaker" aria-label="Pessoa B">B</span><div><strong>BOM DIA! TUDO BEM?</strong></div></li>
 <li><span class="speaker" aria-label="Pessoa A">A</span><div><strong>TUDO BEM! NOME SEU QUAL?</strong></div></li>
 <li><span class="speaker" aria-label="Pessoa B">B</span><div><strong>MEU NOME LIA. SEU NOME QUAL?</strong></div></li>
 <li><span class="speaker" aria-label="Pessoa A">A</span><div><strong>MEU NOME RUI. PRAZER!</strong></div></li>
 <li><span class="speaker" aria-label="Pessoa B">B</span><div><strong>PRAZER! LIBRAS VOCÊ ESTUDAR?</strong></div></li>
 <li><span class="speaker" aria-label="Pessoa A">A</span><div><strong>LIBRAS EU ESTUDAR. ATÉ LOGO!</strong></div></li>
-<li><span class="speaker" aria-label="Pessoa B">B</span><div><strong>ATÉ LOGO!</strong></div></li></ol></section>
+<li><span class="speaker" aria-label="Pessoa B">B</span><div><strong>ATÉ LOGO!</strong></div></li></ol></div>
+<div class="dialog-scene" hidden><ol class="dialog"><li><span class="speaker" aria-label="Pessoa A">A</span><div><strong>OI! BOA TARDE!</strong></div></li>
+<li><span class="speaker" aria-label="Pessoa B">B</span><div><strong>BOA TARDE! TUDO BEM?</strong></div></li>
+<li><span class="speaker" aria-label="Pessoa A">A</span><div><strong>TUDO BEM. AULA VOCÊ TER HOJE?</strong></div></li>
+<li><span class="speaker" aria-label="Pessoa B">B</span><div><strong>AULA EU TER. VOCÊ TAMBÉM?</strong></div></li>
+<li><span class="speaker" aria-label="Pessoa A">A</span><div><strong>EU TAMBÉM. SALA ONDE?</strong></div></li>
+<li><span class="speaker" aria-label="Pessoa B">B</span><div><strong>SALA ALI.</strong></div></li>
+<li><span class="speaker" aria-label="Pessoa A">A</span><div><strong>OBRIGADO! ATÉ LOGO!</strong></div></li>
+<li><span class="speaker" aria-label="Pessoa B">B</span><div><strong>ATÉ LOGO!</strong></div></li></ol></div>
+<div class="dialog-scene" hidden><ol class="dialog"><li><span class="speaker" aria-label="Pessoa A">A</span><div><strong>OI! BOA NOITE!</strong></div></li>
+<li><span class="speaker" aria-label="Pessoa B">B</span><div><strong>BOA NOITE! TUDO BEM?</strong></div></li>
+<li><span class="speaker" aria-label="Pessoa A">A</span><div><strong>TUDO BEM. VOCÊ CHEGAR AGORA?</strong></div></li>
+<li><span class="speaker" aria-label="Pessoa B">B</span><div><strong>SIM. EU CHEGAR AGORA.</strong></div></li>
+<li><span class="speaker" aria-label="Pessoa A">A</span><div><strong>AULA COMEÇAR JÁ?</strong></div></li>
+<li><span class="speaker" aria-label="Pessoa B">B</span><div><strong>AINDA NÃO.</strong></div></li>
+<li><span class="speaker" aria-label="Pessoa A">A</span><div><strong>CERTO. ATÉ DAQUI A POUCO!</strong></div></li>
+<li><span class="speaker" aria-label="Pessoa B">B</span><div><strong>ATÉ DAQUI A POUCO!</strong></div></li></ol></div>
+<div class="dialog-scene" hidden><ol class="dialog"><li><span class="speaker" aria-label="Pessoa A">A</span><div><strong>OI! VOCÊ ME VER?</strong></div></li>
+<li><span class="speaker" aria-label="Pessoa B">B</span><div><strong>SIM. VOCÊ ME VER?</strong></div></li>
+<li><span class="speaker" aria-label="Pessoa A">A</span><div><strong>SIM. MEU NOME ANA.</strong></div></li>
+<li><span class="speaker" aria-label="Pessoa B">B</span><div><strong>MEU NOME LEO. PRAZER!</strong></div></li>
+<li><span class="speaker" aria-label="Pessoa A">A</span><div><strong>PRAZER CONHECER VOCÊ!</strong></div></li>
+<li><span class="speaker" aria-label="Pessoa B">B</span><div><strong>LIBRAS VOCÊ ESTUDAR?</strong></div></li>
+<li><span class="speaker" aria-label="Pessoa A">A</span><div><strong>LIBRAS EU ESTUDAR. ATÉ LOGO!</strong></div></li>
+<li><span class="speaker" aria-label="Pessoa B">B</span><div><strong>ATÉ LOGO, ANA!</strong></div></li></ol></div>
+<div class="dialog-scene" hidden><ol class="dialog"><li><span class="speaker" aria-label="Pessoa A">A</span><div><strong>BOM DIA! TUDO BEM?</strong></div></li>
+<li><span class="speaker" aria-label="Pessoa B">B</span><div><strong>BOM DIA! TUDO BEM, E VOCÊ?</strong></div></li>
+<li><span class="speaker" aria-label="Pessoa A">A</span><div><strong>EU BEM. VOCÊ IR ESCOLA?</strong></div></li>
+<li><span class="speaker" aria-label="Pessoa B">B</span><div><strong>SIM, EU IR ESCOLA.</strong></div></li>
+<li><span class="speaker" aria-label="Pessoa A">A</span><div><strong>LIBRAS VOCÊ TREINAR HOJE?</strong></div></li>
+<li><span class="speaker" aria-label="Pessoa B">B</span><div><strong>LIBRAS EU TREINAR À TARDE.</strong></div></li>
+<li><span class="speaker" aria-label="Pessoa A">A</span><div><strong>LEGAL! ATÉ LOGO!</strong></div></li>
+<li><span class="speaker" aria-label="Pessoa B">B</span><div><strong>ATÉ LOGO!</strong></div></li></ol></div></section>
 
+<section id="video" class="slide" aria-labelledby="video-title"><h2 id="video-title" tabindex="-1">Videoaula de Cumprimento</h2><iframe loading="lazy" class="video" title="Videoaula de Libras sobre cumprimentos" src="https://www.youtube.com/embed/YklQ0x4n8Xs?playsinline=1" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></section>
 </main>
 <script>
 const themeToggle = document.querySelector('#theme-toggle');
@@ -220,8 +265,7 @@ let current = -1;
 
 function showSlide(index, moveFocus) {
   if (index < 0 || index >= slides.length || index === current) return;
-  if (slides[current]?.contains(videoDetails) && videoDetails.open) {
-    videoDetails.open = false;
+  if (slides[current] === videoDetails) {
     player.src = player.getAttribute('src');
   }
   current = index;
@@ -253,14 +297,6 @@ function step(direction) {
   showSlide(current + direction, true);
 }
 
-const motion = document.querySelector('#motion');
-const cover = document.querySelector('#abertura');
-motion.hidden = false;
-motion.addEventListener('click', () => {
-  const paused = cover.toggleAttribute('data-paused');
-  motion.textContent = paused ? 'Retomar animação' : 'Pausar animação';
-});
-
 controls.hidden = false;
 readAnchor(false);
 window.addEventListener('hashchange', () => readAnchor(true));
@@ -289,6 +325,16 @@ if (document.fullscreenEnabled && root.requestFullscreen) {
     fullscreen.textContent = document.fullscreenElement ? 'Sair da tela cheia' : 'Tela cheia';
   });
 }
+
+const dialogChoice = document.querySelector('#dialog-choice');
+const dialogScenes = [...document.querySelectorAll('.dialog-scene')];
+
+dialogChoice.closest('.dialog-picker').hidden = false;
+dialogChoice.addEventListener('change', () => {
+  dialogScenes.forEach((scene, index) => {
+    scene.hidden = index !== dialogChoice.selectedIndex;
+  });
+});
 
 const quiz = document.querySelector('#quiz');
 const feedback = document.querySelector('#feedback');
