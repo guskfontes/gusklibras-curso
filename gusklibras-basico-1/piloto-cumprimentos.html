@@ -3,31 +3,62 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script>
-try {
-  const saved = localStorage.getItem('gusklibras-theme');
-  if (saved === 'dark' || saved === 'light') document.documentElement.dataset.theme = saved;
-} catch {}
-</script>
 <title>Cumprimentos | GUSKLIBRAS Básico 1</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;700;750&display=swap">
 <link rel="stylesheet" href="design-system.css?v=1">
+<style>
+:root {
+  color-scheme: dark;
+}
+:root:root {
+  --canvas: #101217;
+  --paper: #132C2A;
+  --soft: #1C3735;
+  --ink: #F7FAFF;
+  --muted: #C5DBD8;
+  --brand: #00C7B1;
+  --accent: #00C7B1;
+  --button-ink: #071312;
+  --line: #2D5A55;
+  --focus: #00C7B1;
+}
+body { font-family: Geist, system-ui, sans-serif; }
+header { background: #101217; border-bottom: 1px solid var(--line); animation: none; }
+.brand-name { display: flex; align-items: center; gap: .9rem; width: 100%; }
+.brand-name::after { content: ""; flex: 1; height: 2px; background: var(--accent); }
+h1 { font-size: clamp(1.65rem, 4.5vw, 2.65rem); font-weight: 700; }
+.lesson-meta { margin: 0 0 .4rem; color: var(--brand); font-weight: 700; }
+.lesson-goal { color: var(--muted); }
+#video { padding: clamp(.75rem, 2vw, 1.5rem); }
+#video h2 { font-size: 1.1rem; }
+#video .video { max-width: none; margin-top: .75rem; min-height: 200px; background: #070E0D; }
+#video a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: .45rem;
+  padding: .35rem .85rem;
+  border: 1px solid var(--brand);
+  border-radius: .6rem;
+  color: var(--brand);
+  font-weight: 700;
+}
+#video a:hover { background: var(--soft); }
+</style>
 </head>
 <body>
-<header><div class="wrap top"><div class="brand-name"><span>GUSKLIBRAS</span><small>Prof: Gustavo Fontes</small></div><div class="top-tools"><span>Básico 1</span><button class="theme-toggle" type="button" id="theme-toggle" aria-pressed="false">Modo escuro</button></div></div></header>
+<header><div class="wrap top"><span class="brand-name">GUSKLIBRAS</span></div></header>
 <main class="wrap">
+<p class="lesson-meta">Básico 1 · Aula 01</p>
 <div class="slide-heading"><h1>Cumprimento</h1><button type="button" id="fullscreen" hidden>Tela cheia</button></div>
+<p class="lesson-goal">Pratique como iniciar um encontro em Libras.</p>
 <nav class="controls" aria-label="Controles da apresentação" hidden>
   <button type="button" id="previous">Anterior</button>
   <span id="position" aria-live="polite"></span>
   <button type="button" id="next">Próximo</button>
 </nav>
-<section id="abertura" class="slide cover" aria-labelledby="abertura-title">
-  <div class="cover-art" aria-hidden="true"></div>
-  <div class="cover-content">
-    <p class="cover-number">Aula 1</p>
-    <h2 id="abertura-title" tabindex="-1">Cumprimento</h2>
-
-  </div>
+<section id="video" class="slide" aria-labelledby="video-title"><h2 id="video-title" tabindex="-1">Videoaula de Cumprimento</h2><iframe loading="lazy" class="video" title="Videoaula de Libras sobre cumprimentos" data-src="https://www.youtube.com/embed/YklQ0x4n8Xs?playsinline=1" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+  <p><a href="https://youtu.be/YklQ0x4n8Xs" target="_blank" rel="noopener noreferrer">Assistir no YouTube</a></p>
 </section>
 <section id="sinais" class="slide" aria-labelledby="sinais-title"><h2 id="sinais-title" tabindex="-1">Palavras e sinais</h2><p>Pratique os oito cumprimentos e expressões.</p><ul class="cards"><li><strong>OI</strong></li>
 <li><strong>BOM DIA</strong></li>
@@ -91,31 +122,9 @@ try {
 <li><span class="speaker" aria-label="Pessoa A">A</span><div><strong>LEGAL! ATÉ LOGO!</strong></div></li>
 <li><span class="speaker" aria-label="Pessoa B">B</span><div><strong>ATÉ LOGO!</strong></div></li></ol></div></section>
 
-<section id="video" class="slide" aria-labelledby="video-title"><h2 id="video-title" tabindex="-1">Videoaula de Cumprimento</h2><iframe loading="lazy" class="video" title="Videoaula de Libras sobre cumprimentos" src="https://www.youtube.com/embed/YklQ0x4n8Xs?playsinline=1" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></section>
 </main>
 <script>
-const themeToggle = document.querySelector('#theme-toggle');
 const root = document.documentElement;
-const preferredTheme = window.matchMedia('(prefers-color-scheme: dark)');
-
-function darkThemeActive() {
-  return root.dataset.theme ? root.dataset.theme === 'dark' : preferredTheme.matches;
-}
-
-function syncThemeToggle() {
-  themeToggle.setAttribute('aria-pressed', String(darkThemeActive()));
-}
-
-themeToggle.addEventListener('click', () => {
-  root.dataset.theme = darkThemeActive() ? 'light' : 'dark';
-  syncThemeToggle();
-  try {
-    localStorage.setItem('gusklibras-theme', root.dataset.theme);
-  } catch {}
-});
-
-preferredTheme.addEventListener('change', syncThemeToggle);
-syncThemeToggle();
 
 const slides = [...document.querySelectorAll('.slide')];
 const controls = document.querySelector('.controls');
@@ -130,10 +139,11 @@ let current = -1;
 function showSlide(index, moveFocus) {
   if (index < 0 || index >= slides.length || index === current) return;
   if (slides[current] === videoDetails) {
-    player.src = player.getAttribute('src');
+    player.removeAttribute('src');
   }
   current = index;
   slides.forEach((slide, slideIndex) => { slide.hidden = slideIndex !== index; });
+  if (slides[index] === videoDetails) player.src = player.dataset.src;
   position.textContent = `${index + 1} / ${slides.length}`;
   previous.disabled = index === 0;
   next.disabled = index === slides.length - 1;
@@ -144,7 +154,8 @@ function showSlide(index, moveFocus) {
 }
 
 function readAnchor(moveFocus) {
-  const target = location.hash.slice(1);
+  const anchor = location.hash.slice(1);
+  const target = anchor === 'abertura' ? 'video' : anchor;
   const index = slides.findIndex(slide => slide.id === target);
   if (target === 'pratica') {
     showSlide(slides.findIndex(slide => slide.id === 'osv'), moveFocus);
