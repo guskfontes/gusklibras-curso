@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>GUSKLIBRAS · Básico 1</title>
   <link rel="stylesheet" href="./design-system.css?v=empatia-1">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;700;750&display=swap">
   <style>
     .catalogo h1 { color: #f7faff; font-size: clamp(1.5rem, 3vw, 2rem); }
     .aulas-categoria:has(.lesson:target) { margin-top: 1.25rem; }
@@ -78,6 +79,33 @@
       .aulas-categoria > .lesson:target { animation: subir .9s ease-out both; }
       .categorias a { transition: background-color .18s, color .18s, border-color .18s; }
     }
+    .lesson:is(#cumprimento, #alfabeto) {
+      --accent: #00C7B1;
+      --secondary: #C5DBD8;
+      background: #132C2A;
+      border-color: #2D5A55;
+      font-family: Geist, system-ui, sans-serif;
+    }
+    .lesson:is(#cumprimento, #alfabeto) h2 {
+      font-family: inherit;
+    }
+    .lesson:is(#cumprimento, #alfabeto) .player {
+      background: #070E0D;
+    }
+    .lesson:is(#cumprimento, #alfabeto) .video-link {
+      background: #101217;
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .lesson:is(#cumprimento, #alfabeto) .video-link:hover {
+      background: #1C3735;
+    }
+    .lesson-material {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      color: var(--accent);
+    }
   </style>
 
 
@@ -113,6 +141,7 @@
     <p class="lesson-meta"><span class="brand">GUSKLIBRAS</span><span aria-hidden="true">·</span><span>Básico 1 · Aula 01</span></p>
     <h2 id="lesson-1-title">Cumprimento</h2>
     <p class="lesson-goal">Pratique como iniciar um encontro em Libras.</p>
+    <a class="lesson-material" href="./gusklibras-basico-1/piloto-cumprimentos.html">Abrir apresentação e atividades</a>
   </header>
   <template>
     <iframe loading="lazy"
@@ -129,8 +158,9 @@
 <article class="lesson" id="alfabeto" tabindex="-1" aria-labelledby="lesson-2-title">
   <header class="lesson-heading">
     <p class="lesson-meta"><span class="brand">GUSKLIBRAS</span><span aria-hidden="true">·</span><span>Básico 1 · Aula 02</span></p>
-    <h2 id="lesson-2-title">Alfabeto</h2>
+    <h2 id="lesson-2-title">Alfabeto Manual</h2>
     <p class="lesson-goal">Conheça o alfabeto manual da Libras e pratique soletrando seu nome.</p>
+    <a class="lesson-material" href="./gusklibras-basico-1/aula-2-alfabeto.html">Abrir apresentação e atividades</a>
   </header>
   <template>
     <iframe loading="lazy"
