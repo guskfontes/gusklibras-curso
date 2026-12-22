@@ -1,26 +1,59 @@
 <!doctype html>
 <html lang="pt-BR">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Aulas de Libras GUSKLIBRAS: Básico 1 e Básico 2.">
-<title>GUSKLIBRAS | Aulas de Libras</title>
-<style>
-:root{color-scheme:dark;--bg:#071624;--panel:#10263a;--line:#2b5160;--text:#f1f8fa;--muted:#bfd0da;--accent:#29d5bc}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at 90% 0%,#184756 0,transparent 42%),var(--bg);color:var(--text);font:17px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
-main{max-width:1040px;margin:auto;padding:clamp(24px,5vw,70px) 20px 80px}header{border-bottom:1px solid var(--line);padding-bottom:28px}.brand{color:var(--accent);font:700 clamp(28px,5vw,48px)/1.15 "Courier New",monospace;letter-spacing:.03em}h1{font-size:clamp(28px,4vw,44px);line-height:1.18;margin:45px 0 12px}p{color:var(--muted);max-width:65ch}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:30px}.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:26px;display:flex;flex-direction:column;min-height:250px}.card h2{font-size:25px;margin:0 0 8px}.card p{margin:0 0 24px}.links{display:flex;gap:12px;flex-wrap:wrap;margin-top:auto}a.button{display:inline-block;background:var(--accent);color:#04202b;text-decoration:none;font-weight:750;border-radius:10px;padding:12px 16px}a.button:focus-visible,a.button:hover{outline:3px solid white;outline-offset:3px}footer{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}@media(max-width:680px){.grid{grid-template-columns:1fr}.card{min-height:0}}
-</style>
-</head>
-<body>
-<main>
-<header><div class="brand">GUSKLIBRAS</div><p>Aprenda Libras com aulas, vídeos e atividades.</p></header>
-<h1>Escolha seu curso</h1>
-<p>Abra uma aula para estudar no seu ritmo. Os conteúdos disponíveis estão organizados por nível.</p>
-<section class="grid" aria-label="Cursos">
-<article class="card"><h2>Básico 1</h2><p>Comece pelos cumprimentos e pratique o alfabeto manual.</p><div class="links"><a class="button" href="../gusklibras-basico-1/piloto-cumprimentos.html">Cumprimentos</a><a class="button" href="../gusklibras-basico-1/aula-2-alfabeto.html">Alfabeto manual</a></div></article>
-<article class="card"><h2>Básico 2</h2><p>Continue seus estudos com a aula de saúde em Libras.</p><div class="links"><a class="button" href="../gusklibras-basico-2/saude.html">Aula de saúde</a></div></article>
-</section>
-<footer>GUSKLIBRAS · Conteúdos de Libras</footer>
-</main>
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#102a31" />
+    <meta name="description" content="GUSKLIBRAS: seu espaço para organizar e explorar aulas, vídeos e materiais de Libras." />
+    <title>GUSKLIBRAS — Libras com caminho</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#acervo">Ir para o acervo</a>
+    <header class="site-header">
+      <a class="brand" href="#inicio" aria-label="GUSKLIBRAS, início"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>GUSK<span class="brand-light">LIBRAS</span><small>APRENDER É SE CONECTAR</small></span></a>
+      <nav aria-label="Navegação principal"><a href="#inicio" class="nav-link">Início</a><a href="#acervo" class="nav-link">Explorar</a><a href="#organizar" class="nav-link owner-only">Organizar</a></nav>
+      <div class="header-controls"><button class="preview-button" id="studentPreview" type="button" aria-pressed="false">Prévia do aluno</button><button class="header-action owner-only" id="headerAdd" type="button"><span aria-hidden="true">＋</span> Novo conteúdo</button></div>
+    </header>
+
+    <main>
+      <section class="hero" id="inicio" aria-labelledby="heroTitle">
+        <div class="hero-inner">
+          <div class="hero-copy">
+            <div class="eyebrow"><span class="eyebrow-dot"></span> SEU ESPAÇO DE APRENDIZAGEM EM LIBRAS</div>
+            <h1 id="heroTitle">Aprender Libras<br />tem <em>caminho.</em></h1>
+            <p>Aulas, vídeos e materiais em um lugar só. Encontre o próximo passo por nível ou tema e construa seu percurso no seu ritmo.</p>
+            <div class="hero-actions"><a class="button button-primary" href="#acervo">Explorar conteúdos <span aria-hidden="true">↗</span></a><a class="text-link owner-only" href="#organizar">Como funciona <span aria-hidden="true">↓</span></a></div>
+            <div class="hero-note"><span class="note-icon" aria-hidden="true">✳</span><span id="modeNote">Um espaço feito para aprender, praticar e voltar sempre.</span></div>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+            <span class="floating-tag tag-one">EXPRESSÃO</span><span class="floating-tag tag-two">CONEXÃO</span><span class="floating-tag tag-three">PRÁTICA</span>
+            <div class="hero-emblem"><span class="emblem-spark">✳</span><strong>LI<br>BRAS<span>.</span></strong><small>UM SINAL ABRE CAMINHOS</small></div>
+            <div class="art-caption"><span>01 / 03</span><span>APRENDER · PRATICAR · CONECTAR</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="library-section" id="acervo" aria-labelledby="libraryTitle">
+        <div class="section-heading"><div><div class="section-kicker">01 / O ACERVO</div><h2 id="libraryTitle">Seu próximo sinal<br />começa <em>aqui.</em></h2><p>Escolha um nível, explore um tema ou procure exatamente o que precisa.</p></div><div class="section-aside"><span class="asterisk">✳</span><span>ORGANIZADO PARA VOCÊ<br>APRENDER NO SEU TEMPO</span></div></div>
+        <div class="toolbar">
+          <label class="search-wrap"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="sr-only">Buscar conteúdos</span><input id="search" type="search" placeholder="Buscar por aula, tema ou palavra-chave..." autocomplete="off" /></label>
+          <label class="select-wrap"><span class="sr-only">Filtrar por tema</span><select id="themeFilter"><option value="all">Todos os temas</option></select><span aria-hidden="true">⌄</span></label>
+        </div>
+        <div class="filter-row"><div class="filter-label">NÍVEL</div><div class="chip-list" id="levelFilters" role="group" aria-label="Filtrar por nível"></div></div>
+        <div class="filter-row type-row"><div class="filter-label">FORMATO</div><div class="chip-list" id="typeFilters" role="group" aria-label="Filtrar por formato"></div><div class="result-count" id="resultCount" aria-live="polite"></div></div>
+        <div class="cards" id="cards" aria-live="polite"></div>
+        <div class="empty-state" id="emptyState" hidden><div class="empty-symbol">⌕</div><h3>Nenhum conteúdo por aqui.</h3><p>Tente outro termo ou limpe os filtros para ver todo o acervo.</p><button type="button" class="button button-dark" id="clearFilters">Limpar filtros</button></div>
+      </section>
+
+      <section class="organize-section owner-only" id="organizar" aria-labelledby="organizeTitle"><div class="organize-copy"><div class="section-kicker">02 / SEU ESPAÇO</div><h2 id="organizeTitle">Seu conhecimento,<br /><em>bem organizado.</em></h2><p>Cadastre aulas, vincule vídeos e materiais, marque o que já estudou e encontre tudo depois com a busca. Os exemplos do acervo mostram como começar.</p><div class="organize-actions"><button class="button button-primary" type="button" id="organizeAdd">Adicionar conteúdo <span aria-hidden="true">↗</span></button><button class="subtle-button" type="button" id="exportData">Exportar acervo <span aria-hidden="true">↓</span></button><button class="subtle-button" type="button" id="importTrigger">Importar arquivo <span aria-hidden="true">↑</span></button><input id="importData" type="file" accept="application/json,.json" hidden /></div><p class="storage-note">Protótipo: suas alterações ficam salvas neste navegador. Exporte um arquivo para guardar uma cópia ou levar o acervo a outro dispositivo. A prévia do aluno simula a interface; compartilhar acesso exige uma etapa posterior.</p></div><div class="organize-visual" aria-hidden="true"><div class="visual-top"><span class="visual-dots">● ● ●</span><span>GUSKLIBRAS / ACERVO</span></div><div class="visual-line"><span>01</span><strong>Escolha um tema</strong><b>↗</b></div><div class="visual-line"><span>02</span><strong>Assista e pratique</strong><b>↗</b></div><div class="visual-line"><span>03</span><strong>Continue aprendendo</strong><b>↗</b></div><div class="visual-bottom">UM SINAL DE CADA VEZ <span>✳</span></div></div></section>
+    </main>
+    <footer class="footer"><a class="brand footer-brand" href="#inicio"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>GUSK<span class="brand-light">LIBRAS</span></span></a><span>Aprender é se conectar.</span><span>Feito para o caminho continuar. © <span id="year"></span></span></footer>
+
+    <dialog id="detailDialog" class="dialog detail-dialog" aria-labelledby="detailTitle"><div class="dialog-shell"><button class="close-button" type="button" data-close aria-label="Fechar">×</button><div id="detailContent"></div></div></dialog>
+    <dialog id="editorDialog" class="dialog editor-dialog" aria-labelledby="editorTitle"><form id="contentForm" class="dialog-shell"><button class="close-button" type="button" data-close aria-label="Fechar">×</button><div class="modal-kicker">GUSKLIBRAS / ACERVO</div><h2 id="editorTitle">Novo conteúdo</h2><p class="form-intro">Preencha o essencial agora. Você pode editar este conteúdo depois.</p><div class="form-grid"><label class="field field-wide">Título <input name="title" maxlength="90" required placeholder="Ex.: Cumprimentos em Libras" /></label><label class="field">Nível <select name="level" required><option>Básico 1</option><option>Básico 2</option><option>Intermediário</option></select></label><label class="field">Formato <select name="type" required><option>Aula</option><option>Vídeo</option><option>Material</option></select></label><label class="field field-wide">Tema <input name="theme" maxlength="40" required placeholder="Ex.: Cumprimentos" /></label><label class="field field-wide">Descrição curta <textarea name="description" maxlength="230" rows="2" placeholder="O que o aluno vai encontrar aqui?"></textarea></label><label class="field field-wide">Roteiro ou atividade <textarea name="body" rows="5" placeholder="Objetivos, vocabulário, frases e prática sugerida..."></textarea></label><label class="field field-wide">Link do vídeo <input name="videoUrl" type="url" placeholder="https://www.youtube.com/watch?v=..." /></label><label class="field field-wide">Link do material <input name="materialUrl" type="url" placeholder="https://... (PDF, documento ou outra página)" /></label></div><p class="form-help">Use links HTTPS. Para vídeo, links do YouTube e Vimeo podem aparecer aqui no próprio site.</p><div class="form-actions"><button class="button button-dark" type="submit">Salvar conteúdo <span aria-hidden="true">↗</span></button><button type="button" class="subtle-button" data-close>Cancelar</button></div></form></dialog>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script src="app.js" defer></script>
+  </body>
 </html>
