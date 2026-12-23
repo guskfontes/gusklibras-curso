@@ -1,4 +1,5 @@
 const STORE_KEY = 'gusklibras.acervo.v1';
+const greetingsVideoUrl = 'https://youtu.be/YklQ0x4n8Xs';
 const samples = [
   {id:'sample-1',title:'Cumprimentos e apresentações',level:'Básico 1',type:'Aula',theme:'Cumprimentos',description:'Primeiros sinais para iniciar uma conversa e se apresentar.',body:'Objetivo: cumprimentar, dizer seu nome e iniciar uma conversa simples.\n\nVocabulário: oi, bom dia, boa tarde, boa noite, nome, prazer.\n\nPrática: construa um diálogo curto de apresentação em dupla. Experimente formas afirmativas, negativas e perguntas.',videoUrl:greetingsVideoUrl,symbol:'OI',color:'#d9f36a',sample:true},
   {id:'sample-2',title:'Alfabeto manual',level:'Básico 1',type:'Material',theme:'Alfabeto',description:'Uma ficha de estudo para praticar a datilologia no dia a dia.',body:'Objetivo: praticar a sequência do alfabeto manual e soletrar nomes.\n\nAtividade: soletrar seu nome, depois três nomes de colegas e três palavras do cotidiano. Faça as letras com clareza e observe a posição da mão.',symbol:'A',color:'#d7e9e0',sample:true},
@@ -44,7 +45,6 @@ function closeDialog(dialog){dialog.close();if(lastFocus&&document.contains(last
 function validateLink(value){if(!value)return true;return Boolean(safeUrl(value))}
 
 els.search.addEventListener('input',e=>{state.query=e.target.value;render()});els.theme.addEventListener('change',e=>{state.theme=e.target.value;render()});els.levels.addEventListener('click',e=>{const b=e.target.closest('[data-level]');if(b){state.level=b.dataset.level;render()}});els.types.addEventListener('click',e=>{const b=e.target.closest('[data-type]');if(b){state.type=b.dataset.type;render()}});
-const greetingsVideoUrl = 'https://youtu.be/YklQ0x4n8Xs';
 els.cards.addEventListener('error', event => {
   if (event.target.matches('.card-thumbnail')) {
     event.target.parentElement.classList.remove('card-visual-thumbnail');
